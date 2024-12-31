@@ -8,14 +8,20 @@
     "dev": "vite"
   },
   "dependencies": {
+    "@dfinity/agent": "^2.2.0",
     "@dfinity/use-auth-client": "^2.2.0",
+    "@ton/core": "^0.59.1",
+    "@ton/crypto": "^3.3.0",
+    "@ton/ton": "^15.1.0",
     "axios": "^1.7.9",
+    "buffer": "^6.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@dfinity/auth-client": "^2.2.0",
     "@dfinity/identity": "^2.2.0",
+    "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.3",
