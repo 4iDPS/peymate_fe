@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import tsconfigPaths from "vite-tsconfig-paths";
 import environment from "vite-plugin-environment";
 
 export default defineConfig({
@@ -25,7 +26,9 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    tsconfigPaths(),
     environment("all", { prefix: "CANISTER_" }),
     environment("all", { prefix: "DFX_" }),
+    environment("all", { prefix: "TON_" }),
   ],
 });

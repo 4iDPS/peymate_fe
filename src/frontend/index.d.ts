@@ -8,5 +8,13 @@ declare global {
   };
 }
 
+export type ResponseResult<T> =
+  | {
+      data: T;
+    }
+  | {
+      err: string;
+    };
+
 // This is needed to make the file a module
 export {};

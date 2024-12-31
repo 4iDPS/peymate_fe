@@ -24,3 +24,4 @@ src/frontend/dist/
 
 # environment variables
 .env
+*.local
