@@ -1,15 +1,6 @@
 import { useAuthClient } from "@dfinity/use-auth-client";
 import { useState } from "react";
 
-// TODO: move this into a d.ts file
-export interface ProcessEnv {
-  [key: string]: string | undefined;
-}
-
-declare var process: {
-  env: ProcessEnv;
-};
-
 // grab CANISTER_ID coming from the generated .env file
 const CANISTER_BE_ORIGIN = `http://${process.env.CANISTER_ID_BACKEND}.localhost:4943`;
 const CANISTER_IDENTITY_PROVIDER = `http://${process.env.CANISTER_ID_INTERNET_IDENTITY}.localhost:4943`;
