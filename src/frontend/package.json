@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc && vite build",
+    "build:dev": "NODE_ENV=development tsc && vite build --mode development",
     "dev": "vite",
     "lint": "eslint --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
