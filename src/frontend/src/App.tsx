@@ -6,8 +6,6 @@ import { createTonWallet } from './lib/wallet';
 // grab CANISTER_ID coming from the generated .env file
 const CANISTER_IDENTITY_PROVIDER = `http://${process.env.CANISTER_ID_INTERNET_IDENTITY}.localhost:4943`;
 
-const DATA_TEST = '';
-
 function App() {
   const [address, setAddress] = useState('');
   const [balance, setBalance] = useState(0);
@@ -35,7 +33,7 @@ function App() {
     }
 
     try {
-      let balance = parseFloat(BigInt(data.data.result).toString()) / 10 ** 9;
+      const balance = parseFloat(BigInt(data.data.result).toString()) / 10 ** 9;
       console.log({ balance, data });
       setBalance(balance);
     } catch (e) {

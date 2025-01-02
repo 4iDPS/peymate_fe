@@ -1,4 +1,4 @@
-import { ResponseResult } from '../..';
+import { ResponseResult } from './../index';
 import {
   GetAddressBalanceInput,
   GetAddressBalanceResponse,

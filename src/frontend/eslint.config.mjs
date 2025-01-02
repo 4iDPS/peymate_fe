@@ -1,9 +1,10 @@
 import unusedImports from 'eslint-plugin-unused-imports';
-import prettier from 'eslint-plugin-prettier';
+import prettier from 'eslint-plugin-prettier/recommended';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
+  tseslint.configs.recommended,
   {
     ignores: [
       '**/node_modules/*',
@@ -14,11 +15,10 @@ export default tseslint.config(
       'public/*',
     ],
   },
-  tseslint.configs.recommendedTypeCheckedOnly,
   {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
     plugins: {
       'unused-imports': unusedImports,
-      prettier,
       'react-compiler': reactCompiler,
     },
 
@@ -46,11 +46,6 @@ export default tseslint.config(
         },
       ],
     },
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
   },
+  prettier,
 );
