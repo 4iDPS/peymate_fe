@@ -4,7 +4,10 @@ import { tonApi } from '@api/ton';
 import { createTonWallet } from './lib/wallet';
 
 // grab CANISTER_ID coming from the generated .env file
-const CANISTER_IDENTITY_PROVIDER = `http://${process.env.CANISTER_ID_INTERNET_IDENTITY}.localhost:4943`;
+const CANISTER_IDENTITY_PROVIDER =
+  process.env.DFX_NETWORK === 'local'
+    ? `http://${process.env.CANISTER_ID_INTERNET_IDENTITY}.localhost:4943`
+    : `https://identity.icp0.io/`;
 
 function App() {
   const [address, setAddress] = useState('');
@@ -14,6 +17,7 @@ function App() {
   const { isAuthenticated, login, logout, authClient, identity } = useAuthClient({
     loginOptions: {
       identityProvider: CANISTER_IDENTITY_PROVIDER,
+      windowOpenerFeatures: 'toolbar=0,location=0,menubar=0,width=500,height=500,left=100,top=100',
     },
   });
 
