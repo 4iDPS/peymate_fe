@@ -6,6 +6,8 @@ import { createTonWallet } from './lib/wallet';
 // grab CANISTER_ID coming from the generated .env file
 const CANISTER_IDENTITY_PROVIDER = `http://${process.env.CANISTER_ID_INTERNET_IDENTITY}.localhost:4943`;
 
+const DATA_TEST = '';
+
 function App() {
   const [address, setAddress] = useState('');
   const [balance, setBalance] = useState(0);

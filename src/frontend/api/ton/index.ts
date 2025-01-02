@@ -1,21 +1,21 @@
-import { ResponseResult } from "../..";
+import { ResponseResult } from '../..';
 import {
   GetAddressBalanceInput,
   GetAddressBalanceResponse,
   GetTransactionsInput,
   GetTransactionsResponse,
-} from "./type";
-import axios from "axios";
+} from './type';
+import axios from 'axios';
 
 export const tonApi = () => {
   // TODO: implement axios client
 
   return {
     getAddressBalance: async (
-      body: GetAddressBalanceInput
+      body: GetAddressBalanceInput,
     ): Promise<ResponseResult<GetAddressBalanceResponse>> => {
       if (!body.address) {
-        return { err: "Address is required in the request body" };
+        return { err: 'Address is required in the request body' };
       }
 
       const url = `${process.env.TON_API_URL}getAddressBalance?address=${body.address}&api_key=${process.env.TON_API_KEY}`;
@@ -24,7 +24,7 @@ export const tonApi = () => {
         const result = await axios.get<GetAddressBalanceResponse>(url);
 
         if (result.data.ok === false) {
-          return { err: "FAILED" };
+          return { err: 'FAILED' };
         }
 
         return {
@@ -38,10 +38,10 @@ export const tonApi = () => {
     },
 
     getTransactions: async (
-      body: GetTransactionsInput
+      body: GetTransactionsInput,
     ): Promise<ResponseResult<GetTransactionsResponse>> => {
       if (!body.address) {
-        return { err: "Address is required in the request body" };
+        return { err: 'Address is required in the request body' };
       }
 
       const url = `${process.env.TON_API_URL}getTransactions?address=${body.address}${process.env.API_KEY}`;
@@ -50,7 +50,7 @@ export const tonApi = () => {
         const result = await axios.get<GetTransactionsResponse>(url);
 
         if (result.data.ok === false) {
-          return { err: "FAILED" };
+          return { err: 'FAILED' };
         }
 
         return {

@@ -3,6 +3,7 @@ export interface ProcessEnv {
 }
 
 declare global {
+  // eslint-disable-next-line no-var
   var process: {
     env: ProcessEnv;
   };
