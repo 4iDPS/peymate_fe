@@ -1,5 +1,5 @@
 {
-  "name": "Azle x React",
+  "name": "Peymate",
   "image": "ghcr.io/dfinity/icp-dev-env-azle:15",
   "forwardPorts": [4943, 5173],
   "portsAttributes": {
