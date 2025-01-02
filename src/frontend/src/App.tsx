@@ -1,24 +1,21 @@
-import { useAuthClient } from "@dfinity/use-auth-client";
-import { useEffect, useState } from "react";
-import { tonApi } from "@api/ton";
-import { createTonWallet } from "./lib/wallet";
+import { useAuthClient } from '@dfinity/use-auth-client';
+import { useEffect, useState } from 'react';
+import { tonApi } from '@api/ton';
+import { createTonWallet } from './lib/wallet';
 
 // grab CANISTER_ID coming from the generated .env file
 const CANISTER_IDENTITY_PROVIDER = `http://${process.env.CANISTER_ID_INTERNET_IDENTITY}.localhost:4943`;
 
-const WALLET_ADDRESS = "UQDkms5xKTmeQ6xyyHCZKDbz8QvYwAsuuj_-i6pOBDLudmPp";
-
 function App() {
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState('');
   const [balance, setBalance] = useState(0);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
-  const { isAuthenticated, login, logout, authClient, identity } =
-    useAuthClient({
-      loginOptions: {
-        identityProvider: CANISTER_IDENTITY_PROVIDER,
-      },
-    });
+  const { isAuthenticated, login, logout, authClient, identity } = useAuthClient({
+    loginOptions: {
+      identityProvider: CANISTER_IDENTITY_PROVIDER,
+    },
+  });
 
   const handleCreateWallet = async () => {
     const { wallet, address } = await createTonWallet({ client: authClient });
@@ -30,7 +27,7 @@ function App() {
   const handleGetBalance = async () => {
     const data = await tonApi().getAddressBalance({ address });
 
-    if ("err" in data) {
+    if ('err' in data) {
       setError(`Error: ${data.err}`);
       return;
     }
@@ -62,10 +59,8 @@ function App() {
       <br />
       <br />
 
-      <p>{isAuthenticated ? "You are logged in" : "You are not logged in"}</p>
-      {isAuthenticated && (
-        <p>Principal: {authClient?.getIdentity().getPrincipal().toText()}</p>
-      )}
+      <p>{isAuthenticated ? 'You are logged in' : 'You are not logged in'}</p>
+      {isAuthenticated && <p>Principal: {authClient?.getIdentity().getPrincipal().toText()}</p>}
       <br />
 
       <h3>Wallet Balance</h3>
