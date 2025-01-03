@@ -17,7 +17,8 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
-      "@api/*": ["./src/api/*"]
+      "@api/*": ["./src/api/*"],
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "../declarations", "index.d.ts"]
