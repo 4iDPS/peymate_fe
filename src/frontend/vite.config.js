@@ -3,7 +3,6 @@ import { defineConfig } from 'vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import environment from 'vite-plugin-environment';
 import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
-import path from 'path';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 
 export default defineConfig(({ mode }) => {
@@ -44,10 +43,5 @@ export default defineConfig(({ mode }) => {
       environment('all', { prefix: 'DFX_' }),
       environment('all', { prefix: 'TON_' }),
     ],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, './src'),
-      },
-    },
   };
 });
