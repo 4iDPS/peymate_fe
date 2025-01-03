@@ -4,6 +4,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import environment from 'vite-plugin-environment';
 import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
 import path from 'path';
+import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 
 export default defineConfig(({ mode }) => {
   const productionEnvDir = '../../'; // Path to the production environment directory
@@ -36,6 +37,7 @@ export default defineConfig(({ mode }) => {
     //   host: '127.0.0.1',
     // },
     plugins: [
+      TanStackRouterVite(),
       react(),
       tsconfigPaths(),
       environment('all', { prefix: 'CANISTER_' }),

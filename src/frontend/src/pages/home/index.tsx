@@ -2,7 +2,8 @@ import { useAuthClient } from '@dfinity/use-auth-client';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { tonApi } from '@api/ton';
-import { createTonWallet } from './lib/wallet';
+import { createTonWallet } from '@lib/wallet';
+import { Link } from '@tanstack/react-router';
 
 // grab CANISTER_ID coming from the generated .env file
 const CANISTER_IDENTITY_PROVIDER =
@@ -60,20 +61,21 @@ function App() {
       <button onClick={logout}>Logout II</button>
       <button onClick={handleCreateWallet}>Create Wallet</button>
       <button onClick={handleGetBalance}>Get Balance</button>
-
       <br />
       <br />
-
+      <Link to="." className="[&.active]:font-bold">
+        Home
+      </Link>{' '}
+      <Link to="/about" className="[&.active]:font-bold">
+        About
+      </Link>
       <p>{isAuthenticated ? 'You are logged in' : 'You are not logged in'}</p>
       {isAuthenticated && <p>Principal: {authClient?.getIdentity().getPrincipal().toText()}</p>}
       <br />
-
       <h3>Wallet Balance</h3>
       <p>{balance}</p>
-
       <br />
       <br />
-
       {error && <pre>{error}</pre>}
     </main>
   );

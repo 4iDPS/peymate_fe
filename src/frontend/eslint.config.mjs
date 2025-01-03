@@ -13,6 +13,7 @@ export default tseslint.config(
       'dist/*',
       '**/public/*',
       'public/*',
+      'src/routeTree.gen.ts',
     ],
   },
   {

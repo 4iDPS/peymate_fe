@@ -10,5 +10,13 @@
     "typescript",
     "javascriptreact",
     "typescriptreact"
-  ]
+  ],
+  /**
+   * This setting is used to exclude the generated route tree file from the file watcher.
+   * @see
+   * https://tanstack.com/router/latest/docs/framework/react/guide/file-based-routing#ignoring-the-generated-route-tree-file
+   */
+  "files.watcherExclude": {
+    "**/routeTree.gen.ts": true
+  }
 }
