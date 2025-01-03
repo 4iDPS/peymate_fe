@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import environment from 'vite-plugin-environment';
 import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
+import path from 'path';
 
 export default defineConfig(({ mode }) => {
   const productionEnvDir = '../../'; // Path to the production environment directory
@@ -41,5 +42,10 @@ export default defineConfig(({ mode }) => {
       environment('all', { prefix: 'DFX_' }),
       environment('all', { prefix: 'TON_' }),
     ],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
+      },
+    },
   };
 });

@@ -1,5 +1,6 @@
 import { useAuthClient } from '@dfinity/use-auth-client';
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { tonApi } from '@api/ton';
 import { createTonWallet } from './lib/wallet';
 
@@ -54,7 +55,7 @@ function App() {
       <img src="/logo2.svg" alt="DFINITY logo" />
       <br />
       <br />
-
+      <Button>Shadcn check</Button>
       <button onClick={login}>Login II</button>
       <button onClick={logout}>Logout II</button>
       <button onClick={handleCreateWallet}>Create Wallet</button>
