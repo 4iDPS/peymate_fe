@@ -6,11 +6,9 @@ import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfil
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 
 export default defineConfig(({ mode }) => {
-  const productionEnvDir = '../../'; // Path to the production environment directory
-  const localDevEnvDir = './'; // Path to the local development environment directory
 
   return {
-    envDir: mode === 'production' ? productionEnvDir : localDevEnvDir,
+    envDir: './',
     build: {
       emptyOutDir: true,
     },
