@@ -23,5 +23,8 @@ node_modules/
 src/frontend/dist/
 
 # environment variables
+package-lock.json
 .env
-*.local
+.env.development
+.env.production
+dist
