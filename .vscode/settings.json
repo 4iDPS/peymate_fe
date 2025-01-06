@@ -10,6 +10,7 @@
     "typescript",
     "javascriptreact",
     "typescriptreact"
+<<<<<<< HEAD
   ],
   /**
    * This setting is used to exclude the generated route tree file from the file watcher.
@@ -19,4 +20,7 @@
   "files.watcherExclude": {
     "**/routeTree.gen.ts": true
   }
+=======
+  ]
+>>>>>>> main
 }
