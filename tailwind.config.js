@@ -8,6 +8,10 @@ export default {
         lil: '320px',
         xsm: '480px',
       },
+      fontFamily: {
+        roboto: ['Roboto', 'sans-serif'],
+        alata: ['Alata', 'sans-serif'],
+      },
       colors: {
         tg: {
           background: 'var(--background)',
