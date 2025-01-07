@@ -4,6 +4,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      screens: {
+        lil: '320px',
+        xsm: '480px',
+      },
       colors: {
         tg: {
           background: 'var(--background)',
@@ -13,7 +17,6 @@ export default {
           button: 'var(--button)',
           'button-text': 'var(--button-text)',
         },
-
         blue: '#2990FF',
         green: '#32E55E',
       },
