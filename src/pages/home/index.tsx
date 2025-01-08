@@ -14,7 +14,6 @@ export default function HomePage() {
         </h1>
         <p> Vercel deploy</p>
       </div>
-      <footer>Vercel deploy</footer>
     </>
   );
 }

@@ -27,6 +27,5 @@ src/frontend/dist/
 *.local
 .vercel
 
-
 # vite build
 dist/
