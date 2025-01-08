@@ -9,7 +9,7 @@ function App() {
       </h1>
       <Button className="bg-tg-background">
         <p className="text-green font-roboto">Click</p>
-        <p className="text-red-500 font-alata">Click</p>
+        <p className="text-green font-alata">Click</p>
       </Button>
     </>
   );
