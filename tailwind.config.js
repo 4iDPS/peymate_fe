@@ -12,6 +12,13 @@ export default {
         roboto: ['Roboto', 'sans-serif'],
         alata: ['Alata', 'sans-serif'],
       },
+      fontSize: {
+        xs: '12px',
+        sm: '14px',
+        base: '16px',
+        xl: '20px',
+        headline: '2rem', //32px
+      },
       colors: {
         tg: {
           background: 'var(--background)',

@@ -16,11 +16,20 @@ import { Route as rootRoute } from './routes/__root'
 
 // Create Virtual Routes
 
+const TransactionHistoryLazyImport = createFileRoute('/transactionHistory')()
 const HomeLazyImport = createFileRoute('/home')()
 const AboutLazyImport = createFileRoute('/about')()
 const IndexLazyImport = createFileRoute('/')()
 
 // Create/Update Routes
+
+const TransactionHistoryLazyRoute = TransactionHistoryLazyImport.update({
+  id: '/transactionHistory',
+  path: '/transactionHistory',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() =>
+  import('./routes/transactionHistory.lazy').then((d) => d.Route),
+)
 
 const HomeLazyRoute = HomeLazyImport.update({
   id: '/home',
@@ -65,6 +74,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeLazyImport
       parentRoute: typeof rootRoute
     }
+    '/transactionHistory': {
+      id: '/transactionHistory'
+      path: '/transactionHistory'
+      fullPath: '/transactionHistory'
+      preLoaderRoute: typeof TransactionHistoryLazyImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -74,12 +90,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
+  '/transactionHistory': typeof TransactionHistoryLazyRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
+  '/transactionHistory': typeof TransactionHistoryLazyRoute
 }
 
 export interface FileRoutesById {
@@ -87,14 +105,15 @@ export interface FileRoutesById {
   '/': typeof IndexLazyRoute
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
+  '/transactionHistory': typeof TransactionHistoryLazyRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/home'
+  fullPaths: '/' | '/about' | '/home' | '/transactionHistory'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/home'
-  id: '__root__' | '/' | '/about' | '/home'
+  to: '/' | '/about' | '/home' | '/transactionHistory'
+  id: '__root__' | '/' | '/about' | '/home' | '/transactionHistory'
   fileRoutesById: FileRoutesById
 }
 
@@ -102,12 +121,14 @@ export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
   AboutLazyRoute: typeof AboutLazyRoute
   HomeLazyRoute: typeof HomeLazyRoute
+  TransactionHistoryLazyRoute: typeof TransactionHistoryLazyRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
   AboutLazyRoute: AboutLazyRoute,
   HomeLazyRoute: HomeLazyRoute,
+  TransactionHistoryLazyRoute: TransactionHistoryLazyRoute,
 }
 
 export const routeTree = rootRoute
@@ -122,7 +143,8 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/about",
-        "/home"
+        "/home",
+        "/transactionHistory"
       ]
     },
     "/": {
@@ -133,6 +155,9 @@ export const routeTree = rootRoute
     },
     "/home": {
       "filePath": "home.lazy.tsx"
+    },
+    "/transactionHistory": {
+      "filePath": "transactionHistory.lazy.tsx"
     }
   }
 }
