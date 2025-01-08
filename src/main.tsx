@@ -18,7 +18,7 @@ declare module '@tanstack/react-router' {
 }
 
 // initialize telegram mini app sdk
-// init();
+init();
 
 // Render the app
 const rootElement = document.getElementById('root')!;
