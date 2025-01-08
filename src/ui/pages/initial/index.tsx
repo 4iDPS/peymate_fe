@@ -20,7 +20,7 @@ export default function Initial() {
   // }, [lp.startParam]);
 
   return (
-    <div className="h-full w-full flex flex-col items-center justify-center">
+    <div className="h-full w-full flex flex-col items-center justify-center py-4">
       <div className="flex flex-col items-center justify-center mt-auto gap-12 w-72">
         <div className="flex items-center justify-center overflow-hidden">
           <img
