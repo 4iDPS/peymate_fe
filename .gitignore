@@ -25,3 +25,8 @@ src/frontend/dist/
 # environment variables
 .env
 *.local
+.vercel
+
+
+# vite build
+dist/

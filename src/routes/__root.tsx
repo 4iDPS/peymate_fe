@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { createRootRoute, Outlet } from '@tanstack/react-router';
-import LoadingScreen from '@/pages/loading-screen';
+import TelegramDebugPanel from '@/components/TelegramDebugPanel';
 
 const TanStackRouterDevtools =
   process.env.NODE_ENV === 'production'
@@ -17,7 +17,7 @@ const TanStackRouterDevtools =
 export const Route = createRootRoute({
   component: () => (
     <>
-      <LoadingScreen />
+      <TelegramDebugPanel />
       <Outlet />
       <Suspense>
         <TanStackRouterDevtools />
