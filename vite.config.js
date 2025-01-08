@@ -6,7 +6,6 @@ import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfil
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 
 export default defineConfig(({ mode }) => {
-
   return {
     envDir: './',
     build: {
@@ -40,6 +39,7 @@ export default defineConfig(({ mode }) => {
       environment('all', { prefix: 'CANISTER_' }),
       environment('all', { prefix: 'DFX_' }),
       environment('all', { prefix: 'TON_' }),
+      environment('all', { prefix: 'TG_' }),
     ],
   };
 });

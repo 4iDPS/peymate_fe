@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 
-function App() {
+export default function HomePage() {
   return (
     <>
       <Button className="bg-tg-background">
@@ -18,5 +18,3 @@ function App() {
     </>
   );
 }
-
-export default App;
