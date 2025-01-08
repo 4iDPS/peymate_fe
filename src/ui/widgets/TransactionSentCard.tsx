@@ -1,5 +1,14 @@
 import { cn } from '@/lib/utils';
-import { Card, CardIcon, CardBody, CardDetails } from '@/ui/components/Card';
+import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
+
+interface CardDetails {
+  image: {
+    url: string;
+  };
+  content: Detail;
+  detail: Detail;
+  children?: React.ReactNode;
+}
 
 export default function TransactionSent(props: CardDetails) {
   return (

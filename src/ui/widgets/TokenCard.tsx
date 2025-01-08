@@ -1,4 +1,13 @@
-import { Card, CardBody, CardDetails, CardIcon } from '@/ui/components/Card';
+import { Card, CardBody, CardIcon, Detail } from '@/ui/components/Card';
+
+interface CardDetails {
+  image: {
+    url: string;
+  };
+  content: Detail;
+  detail: Detail;
+  children?: React.ReactNode;
+}
 
 function TokenCard(props: CardDetails) {
   return (

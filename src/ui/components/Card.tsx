@@ -9,14 +9,6 @@ interface CardProps {
   children: React.ReactNode;
 }
 
-export interface CardDetails {
-  image: {
-    url: string;
-  };
-  content: Detail;
-  detail: Detail;
-  children?: React.ReactNode;
-}
 function Card({ children }: CardProps) {
   return (
     <div className="flex gap-2.5 mb-2.5 py-2.5 px-4 bg-tg-background rounded-2xl">{children}</div>
