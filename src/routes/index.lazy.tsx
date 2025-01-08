@@ -1,6 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import LoadingScreen from '@/pages/loading-screen';
+import Initial from '@/ui/pages/initial';
 
 export const Route = createLazyFileRoute('/')({
-  component: LoadingScreen,
+  component: Initial,
 });
