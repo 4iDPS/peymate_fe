@@ -1,6 +1,6 @@
 import { Button } from '@/ui/components/Button';
 // grab CANISTER_ID coming from the generated .env file
-import TransactionHistory from '@/pages/transactionHistory';
+import TransactionHistory from '@/ui/pages/transactionHistory';
 import { CardProps } from '@/ui/widgets/TransactionReceivedCard';
 import { mockApi } from '@/api/mock/mockApi';
 import { useEffect, useState } from 'react';
