@@ -13,11 +13,11 @@ export default {
         alata: ['Alata', 'sans-serif'],
       },
       fontSize: {
-        xs: '12px',
-        sm: '14px',
-        base: '16px',
-        xl: '20px',
-        headline: '2rem', //32px
+        xs: '13px',
+        sm: '15px',
+        base: '17px',
+        xl: '32px',
+        headline: '46px',
       },
       colors: {
         tg: {
