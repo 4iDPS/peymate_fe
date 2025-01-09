@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { miniApp, openLink, useLaunchParams } from '@telegram-apps/sdk-react';
 import { Button } from '@/ui/components/Button';
 import { useEffect } from 'react';
+import Typography from '@/ui/components/Typography';
 
 export default function Initial() {
   const lp = useLaunchParams();
@@ -49,9 +50,9 @@ export default function Initial() {
           />
         </div>
         <div className="flex items-center justify-center">
-          <h1 className="text-tg-title text-3xl text-center">
+          <Typography tag="h1" variant="slogan">
             Simplified, Decentralized Sending and Spending
-          </h1>
+          </Typography>
         </div>
       </div>
       <Button
@@ -60,7 +61,9 @@ export default function Initial() {
           navigate({ to: '/home' });
         }}
       >
-        Next
+        <Typography tag="span" variant="button" size="semibold">
+          Next
+        </Typography>
       </Button>
     </div>
   );
