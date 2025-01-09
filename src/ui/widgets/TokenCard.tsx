@@ -1,6 +1,6 @@
 import { Card, CardBody, CardIcon, Detail } from '@/ui/components/Card';
 
-interface CardDetails {
+export interface CardDetails {
   image: {
     url: string;
   };

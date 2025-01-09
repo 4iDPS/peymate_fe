@@ -10,6 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-tg-button text-tg-button-text',
+        secondary: 'bg-tg-background text-tg-button-text',
       },
       size: {
         default: 'py-3.5 px-3 rounded-3xl',

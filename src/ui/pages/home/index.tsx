@@ -1,15 +1,14 @@
 import { Button } from '@/ui/components/Button';
 // grab CANISTER_ID coming from the generated .env file
 import TransactionHistory from '@/ui/pages/transactionHistory';
-import { CardProps } from '@/ui/widgets/TransactionReceivedCard';
 import { mockApi } from '@/api/mock/mockApi';
 import { useEffect, useState } from 'react';
-import TokenCard from '@/ui/widgets/TokenCard';
+import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
 
 const handleTransactionResponse = (response: any[]) => {
-  const transactions: CardProps[] = response.map(res => {
+  const transactions = response.map(res => {
     return {
       image: {
         url: 'https://cdn.shopify.com/s/files/1/0484/0009/t/68/assets/puppy-1679276175142.webp?v=1679276177',
@@ -31,12 +30,12 @@ const handleTransactionResponse = (response: any[]) => {
 
 function Home() {
   const api = mockApi();
-  const [tokenList, setTokenList] = useState<CardProps[]>([]);
+  const [tokenList, setTokenList] = useState<CardDetails[]>([]);
   const balancePlaceHolder = 156;
   const getTokenList = async () => {
     try {
       const tokenResponse = await api.getTokenList();
-      const tokenList: CardProps[] = handleTransactionResponse(tokenResponse?.data);
+      const tokenList: CardDetails[] = handleTransactionResponse(tokenResponse?.data);
       setTokenList(tokenList);
     } catch (error) {
       console.log('error', error);
