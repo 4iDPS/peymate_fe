@@ -5,7 +5,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router';
 
 // Import the generated route tree
 import { routeTree } from './routeTree.gen';
-import { init } from '@telegram-apps/sdk-react';
+import { init, mountBackButton, mountSettingsButton } from '@telegram-apps/sdk-react';
 
 // Create a new router instance
 const router = createRouter({ routeTree });
@@ -19,6 +19,9 @@ declare module '@tanstack/react-router' {
 
 // initialize telegram mini app sdk
 init();
+
+mountBackButton();
+mountSettingsButton();
 
 // Render the app
 const rootElement = document.getElementById('root')!;
