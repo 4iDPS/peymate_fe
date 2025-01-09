@@ -5,18 +5,31 @@
 @layer base {
   :root {
     --background: #212121;
-    --secondary-background: #0F0F0F;
-    --title: #FFFFFF;
-    --subtitle: #AAAAAA;
-    --button: #27C2AD;
-    --button-text: #FFFFFF;
+    --secondary-background: #0f0f0f;
+    --title: #ffffff;
+    --subtitle: #aaaaaa;
+    --button: #27c2ad;
+    --button-text: #ffffff;
   }
   .dark {
     --background: #212121;
-    --secondary-background: #0F0F0F;
-    --title: #FFFFFF;
-    --subtitle: #AAAAAA;
-    --button: #27C2AD;
-    --button-text: #FFFFFF;
+    --secondary-background: #0f0f0f;
+    --title: #ffffff;
+    --subtitle: #aaaaaa;
+    --button: #27c2ad;
+    --button-text: #ffffff;
+  }
+}
+
+@layer base {
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent; 
   }
 }
