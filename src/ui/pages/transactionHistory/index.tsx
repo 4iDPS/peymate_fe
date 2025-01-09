@@ -3,9 +3,8 @@ import { useNavigate, useRouterState } from '@tanstack/react-router';
 
 import { mockApi } from '@/api/mock/mockApi';
 
-import { CardDetails } from '@/ui/components/Card';
 import TransactionSent from '@/ui/widgets/TransactionSentCard';
-import TransactionReceived from '@/ui/widgets/TransactionReceivedCard';
+import TransactionReceived, { CardDetails } from '@/ui/widgets/TransactionReceivedCard';
 
 const handleTransactionResponse = (response: any[]) => {
   const transactions: CardDetails[] = response.map(res => {
@@ -79,7 +78,7 @@ function TransactionHistory() {
               {isFullView && (
                 <span
                   id={`address-${i}`}
-                  onClick={e => copyAddress('123456789')}
+                  onClick={() => copyAddress('123456789')}
                   className="text-tg-subtitle text-base"
                 >
                   123456789
@@ -91,7 +90,7 @@ function TransactionHistory() {
               {isFullView && (
                 <span
                   id={`address-${i}`}
-                  onClick={e => copyAddress('123456789')}
+                  onClick={() => copyAddress('123456789')}
                   className="text-tg-subtitle text-base"
                 >
                   123456789
