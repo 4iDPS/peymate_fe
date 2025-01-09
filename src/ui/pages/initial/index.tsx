@@ -19,6 +19,25 @@ export default function Initial() {
     }
   }, [lp.startParam]);
 
+  const authenticateII = () => {
+    const user = lp.initData?.user;
+    if (!user) {
+      alert('User not found');
+      return;
+    }
+    if (openLink.isAvailable()) {
+      openLink(process.env.DFX_II_WEB_PROXY + '/?tg_id=' + user.id, {
+        tryBrowser: 'chrome',
+      });
+      // close the miniapp if it's available
+      if (miniApp.close.isAvailable()) {
+        miniApp.close();
+      }
+    } else {
+      alert('openLink is not available');
+    }
+  };
+
   return (
     <div className="h-full w-full flex flex-col items-center justify-center py-4">
       <div className="flex flex-col items-center justify-center mt-auto gap-12 w-72">
@@ -38,22 +57,7 @@ export default function Initial() {
       <Button
         className="mt-auto mb-4"
         onClick={() => {
-          const user = lp.initData?.user;
-          if (!user) {
-            alert('User not found');
-            return;
-          }
-          if (openLink.isAvailable()) {
-            openLink(process.env.DFX_II_WEB_PROXY + '/?tg_id=' + user.id, {
-              tryBrowser: 'chrome',
-            });
-            // close the miniapp if it's available
-            if (miniApp.close.isAvailable()) {
-              miniApp.close();
-            }
-          } else {
-            alert('openLink is not available');
-          }
+          navigate({ to: '/home' });
         }}
       >
         Next
