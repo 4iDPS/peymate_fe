@@ -1,4 +1,5 @@
 import { Card, CardBody, CardIcon, Detail } from '@/ui/components/Card';
+import Typography from '@/ui/components/Typography';
 
 export interface CardDetails {
   image: {
@@ -20,12 +21,20 @@ function TokenCard(props: CardDetails) {
       <CardBody>
         <div className="flex justify-between card-main-content">
           <div className="content">
-            <div className="text-tg-title text-lg">{props.content.title}</div>
-            <div className="text-tg-subtitle text-base">{props.content.subtitle}</div>
+            <Typography tag="p" variant={'title'} className="text-left">
+              {props.content.title}
+            </Typography>
+            <Typography tag="p" variant={'subtitle'} className="text-left">
+              {props.content.subtitle}
+            </Typography>
           </div>
           <div className="text-end detail">
-            <div className="text-tg-title text-lg">{props.detail.title}</div>
-            <div className="text-tg-subtitle text-base">{props.detail.subtitle}</div>
+            <Typography tag="p" variant={'title'} className="text-right">
+              ${props.detail.title}
+            </Typography>
+            <Typography tag="p" variant={'subtitle'} className="text-right">
+              {props.detail.subtitle}
+            </Typography>
           </div>
         </div>
       </CardBody>
