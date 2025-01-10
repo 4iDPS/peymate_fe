@@ -1,0 +1,5 @@
+echo "[Husky]: Running linting and formatting"
+npm run format
+
+echo "[Husky]: Run build"
+npm run build
