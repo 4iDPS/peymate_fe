@@ -1,0 +1,24 @@
+name: Build On PR
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout code
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        # Setup node environment
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '23'
+        # Install dependencies
+      - name: install dependencies
+        run: npm install
+        # Build the project
+      - name: build
+        run: npm run build
