@@ -1,5 +1,5 @@
-import { cn } from '@/lib/utils';
 import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
+import Typography from '@/ui/components/Typography';
 
 interface CardDetails {
   image: {
@@ -21,12 +21,20 @@ export default function TransactionSent(props: CardDetails) {
       <CardBody>
         <div className="flex justify-between card-main-content">
           <div className="content">
-            <p className="text-tg-title text-lg">{props.content.title}</p>
-            <p className="text-tg-subtitle text-base">{props.content.subtitle}</p>
+            <Typography tag="p" variant={'title'} className="text-left">
+              {props.content.title}
+            </Typography>
+            <Typography tag="p" variant={'subtitle'} className="text-left">
+              {props.content.subtitle}
+            </Typography>
           </div>
-          <div className={`text-end detail`}>
-            <p className={cn('text-tg-title text-lg')}>{props.detail.title}</p>
-            <p className={cn('text-tg-subtitle text-base')}>{props.detail.subtitle}</p>
+          <div className="text-end detail">
+            <Typography tag="p" variant={'title'} className="text-right">
+              -{props.detail.title} USDT
+            </Typography>
+            <Typography tag="p" variant={'subtitle'} className="text-right">
+              {props.detail.subtitle}
+            </Typography>
           </div>
         </div>
         {props.children && <>{props.children}</>}

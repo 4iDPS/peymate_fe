@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
+import Typography from '@/ui/components/Typography';
 
 const handleTransactionResponse = (response: any[]) => {
   const transactions = response.map(res => {
@@ -57,16 +58,27 @@ function Home() {
             />
           </div>
         </div>
-        <div className="text-tg-title text-lg">Total Balance</div>
-        <div className="text-4xl text text-tg-title pb-8">$ {balancePlaceHolder}</div>
+        <div>
+          <Typography tag="h1" className="text-tg-title text-lg">
+            Total Balance
+          </Typography>
+          <div className="pb-8">
+            <Typography tag="span" className="text-4xl text text-tg-subtitle">
+              $
+            </Typography>
+            <Typography tag="span" className="text-4xl text text-tg-title">
+              {balancePlaceHolder}
+            </Typography>
+          </div>
+        </div>
         <div className="flex justify-center">
           <Button size="icon" className="bg-tg-button text-tg-title text-sm w-3/6 mr-1.5">
             <ArrowUp />
-            <span>Send</span>
+            <Typography tag="span">Send</Typography>
           </Button>
           <Button size="icon" className="bg-tg-button text-tg-title text-sm w-3/6 ml-1.5">
             <ArrowDown />
-            <span>Receive</span>
+            <Typography tag="span">Receive</Typography>
           </Button>
         </div>
       </div>

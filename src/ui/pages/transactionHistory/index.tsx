@@ -5,6 +5,7 @@ import { mockApi } from '@/api/mock/mockApi';
 
 import TransactionSent from '@/ui/widgets/TransactionSentCard';
 import TransactionReceived, { CardDetails } from '@/ui/widgets/TransactionReceivedCard';
+import Typography from '@/ui/components/Typography';
 
 const handleTransactionResponse = (response: any[]) => {
   const transactions: CardDetails[] = response.map(res => {
@@ -58,17 +59,19 @@ function TransactionHistory() {
   }, []);
 
   useEffect(() => {
-    router.location.pathname === '/transactionHistory' ? setIsFullView(true) : setIsFullView(false);
+    setIsFullView(router.location.pathname === '/transactionHistory' ? true : false);
   }, [router]);
 
   return (
     <div className={`bg-tg-background absolute right-0 left-0 w-full rounded-xl`}>
-      <div className="text-tg-subtitle py-2.5 px-4 sticky top-0 flex justify-between">
-        <div>Transaction History</div>
+      <div className="py-2.5 px-4 sticky top-0 flex justify-between bg-tg-background rounded-t-xl">
+        <Typography tag="p" variant={'subtitle'} className="uppercase">
+          Transaction History
+        </Typography>
         {!isFullView && (
-          <span className="text-blue" onClick={handleNextClick}>
+          <Typography tag="span" className="text-blue" onClick={handleNextClick}>
             See All
-          </span>
+          </Typography>
         )}
       </div>
       <div className="overflow-scroll">
@@ -76,25 +79,27 @@ function TransactionHistory() {
           return t.detail.subtitle === 'Received' ? (
             <TransactionReceived key={i} image={t.image} content={t.content} detail={t.detail}>
               {isFullView && (
-                <span
+                <Typography
+                  tag="span"
+                  variant={'subtitle'}
                   id={`address-${i}`}
                   onClick={() => copyAddress('123456789')}
-                  className="text-tg-subtitle text-base"
                 >
                   123456789
-                </span>
+                </Typography>
               )}
             </TransactionReceived>
           ) : (
             <TransactionSent key={i} image={t.image} content={t.content} detail={t.detail}>
               {isFullView && (
-                <span
+                <Typography
+                  tag="span"
+                  variant={'subtitle'}
                   id={`address-${i}`}
                   onClick={() => copyAddress('123456789')}
-                  className="text-tg-subtitle text-base"
                 >
                   123456789
-                </span>
+                </Typography>
               )}
             </TransactionSent>
           );

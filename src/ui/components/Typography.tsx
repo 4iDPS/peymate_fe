@@ -1,8 +1,8 @@
-import React, { ReactHTML, ReactNode } from 'react';
+import React, { ReactHTML } from 'react';
 import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 
-const typographyVariants = cva('flex justify-center items-center text-center m-0 p-0 font-roboto', {
+const typographyVariants = cva('text-center m-0 p-0 font-roboto', {
   variants: {
     variant: {
       title: 'text-base text-tg-title', //17px white
@@ -28,29 +28,29 @@ const typographyVariants = cva('flex justify-center items-center text-center m-0
   },
 });
 
-export interface TypographyProps {
-  tag: keyof Pick<ReactHTML, 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'>;
-  children: ReactNode;
-  className?: string;
+type TypographyTag = keyof Pick<ReactHTML, 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'>;
+
+export interface TypographyProps<T extends TypographyTag> {
+  tag: T;
 }
 
-export interface TypographyWithVariantProps
-  extends TypographyProps,
-    VariantProps<typeof typographyVariants> {
-  asChild?: boolean;
-}
+export interface TypographyWithVariantProps<T extends TypographyTag>
+  extends TypographyProps<T>,
+    Omit<React.HTMLAttributes<JSX.IntrinsicElements[T]>, 'color'>, // Omit the conflicting 'color' property
+    VariantProps<typeof typographyVariants> {}
 
-export default function Typography({
+export default function Typography<T extends TypographyTag>({
   tag,
   children,
   className,
   variant,
   size,
   color,
-}: TypographyWithVariantProps) {
+  ...rest
+}: TypographyWithVariantProps<T>) {
   return React.createElement(
     tag,
-    { className: cn(typographyVariants({ variant, size, color, className })) },
+    { className: cn(typographyVariants({ variant, size, color, className })), ...rest },
     children,
   );
 }
