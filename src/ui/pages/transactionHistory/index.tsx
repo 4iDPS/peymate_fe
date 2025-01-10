@@ -1,27 +1,34 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
-
 import { mockApi } from '@/api/mock/mockApi';
 
-import TransactionSent from '@/ui/widgets/TransactionSentCard';
-import TransactionReceived, { CardDetails } from '@/ui/widgets/TransactionReceivedCard';
 import Typography from '@/ui/components/Typography';
 import { format } from 'date-fns';
+import TransactionSent, {
+  CardDetails as TransactionSentProps,
+} from '@/ui/widgets/TransactionSentCard';
+import TransactionReceived, {
+  CardDetails as TransactionReceivedProps,
+} from '@/ui/widgets/TransactionReceivedCard';
+import CopyAction from '@/assets/icons/CopyAction';
+
+type TransactionListProps = TransactionReceivedProps[] | TransactionSentProps[];
 
 const handleTransactionResponse = (response: any[]) => {
-  const transactions: CardDetails[] = response.map(res => {
+  const transactions: TransactionListProps = response.map(res => {
     return {
       image: {
-        url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNIZVsVpdssb5ozIeg9zJXAl-WQb_75EcvQw&s',
+        url: res.avatar,
       },
       content: {
         title: res.name,
         subtitle: format(new Date(res.date), 'yyyy/MM/dd hh:mm:ss a'),
       },
       detail: {
-        title: res.amount,
+        title: res.amount + ' ' + res.token,
         subtitle: res.isReceived ? 'Received' : 'Sent',
       },
+      address: res.address,
     };
   });
 
@@ -33,12 +40,14 @@ function TransactionHistory() {
   const navigate = useNavigate();
   const router = useRouterState();
   const [isFullView, setIsFullView] = useState<boolean>(false);
-  const [transactions, setTransactions] = useState<CardDetails[]>([]);
+  const [transactions, setTransactions] = useState<TransactionListProps>([]);
 
   const getTransactions = async () => {
     try {
       const transactionResponse = await api.getTransactions();
-      const transactions: CardDetails[] = handleTransactionResponse(transactionResponse?.data);
+      const transactions: TransactionListProps = handleTransactionResponse(
+        transactionResponse?.data,
+      );
       setTransactions(transactions);
     } catch (error) {
       console.log('error', error);
@@ -84,9 +93,11 @@ function TransactionHistory() {
                   tag="span"
                   variant={'subtitle'}
                   id={`address-${i}`}
-                  onClick={() => copyAddress('123456789')}
+                  onClick={() => copyAddress(t.address || '')}
+                  className="flex items-center gap-2.5 text-tg-subtitle text-base cursor-pointer"
                 >
-                  123456789
+                  {t?.address}
+                  <CopyAction />
                 </Typography>
               )}
             </TransactionReceived>
@@ -97,9 +108,11 @@ function TransactionHistory() {
                   tag="span"
                   variant={'subtitle'}
                   id={`address-${i}`}
-                  onClick={() => copyAddress('123456789')}
+                  onClick={() => copyAddress(t.address || '')}
+                  className="flex items-center text-tg-subtitle text-base cursor-pointer"
                 >
-                  123456789
+                  {t?.address}
+                  <CopyAction />
                 </Typography>
               )}
             </TransactionSent>

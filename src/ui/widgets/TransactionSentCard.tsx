@@ -1,12 +1,13 @@
 import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
 import Typography from '@/ui/components/Typography';
 
-interface CardDetails {
+export interface CardDetails {
   image: {
     url: string;
   };
   content: Detail;
   detail: Detail;
+  address?: string;
   children?: React.ReactNode;
 }
 
@@ -15,7 +16,7 @@ export default function TransactionSent(props: CardDetails) {
     <Card>
       <CardIcon>
         <div className="w-12 h-12">
-          <img className="object-fit rounded-full" src={props.image.url} />
+          <img className="w-full h-full object-cover rounded-full" src={props.image.url} />
         </div>
       </CardIcon>
       <CardBody>
@@ -30,7 +31,7 @@ export default function TransactionSent(props: CardDetails) {
           </div>
           <div className="text-end detail">
             <Typography tag="p" variant={'title'} className="text-right">
-              -{props.detail.title} USDT
+              -{props.detail.title}
             </Typography>
             <Typography tag="p" variant={'subtitle'} className="text-right">
               {props.detail.subtitle}

@@ -10,9 +10,7 @@ interface CardProps {
 }
 
 function Card({ children }: CardProps) {
-  return (
-    <div className="flex gap-2.5 mb-2.5 py-2.5 px-4 bg-tg-background rounded-2xl">{children}</div>
-  );
+  return <div className="flex gap-2.5 rounded-2xl bg-tg-background py-3 px-4">{children}</div>;
 }
 
 function CardIcon({ children }: CardProps) {

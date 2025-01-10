@@ -17,6 +17,8 @@ import { Route as rootRoute } from './routes/__root'
 // Create Virtual Routes
 
 const TransactionHistoryLazyImport = createFileRoute('/transactionHistory')()
+const SendLazyImport = createFileRoute('/send')()
+const ReceiveLazyImport = createFileRoute('/receive')()
 const InitialLazyImport = createFileRoute('/initial')()
 const HomeLazyImport = createFileRoute('/home')()
 const AboutLazyImport = createFileRoute('/about')()
@@ -31,6 +33,18 @@ const TransactionHistoryLazyRoute = TransactionHistoryLazyImport.update({
 } as any).lazy(() =>
   import('./routes/transactionHistory.lazy').then((d) => d.Route),
 )
+
+const SendLazyRoute = SendLazyImport.update({
+  id: '/send',
+  path: '/send',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/send.lazy').then((d) => d.Route))
+
+const ReceiveLazyRoute = ReceiveLazyImport.update({
+  id: '/receive',
+  path: '/receive',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/receive.lazy').then((d) => d.Route))
 
 const InitialLazyRoute = InitialLazyImport.update({
   id: '/initial',
@@ -88,6 +102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InitialLazyImport
       parentRoute: typeof rootRoute
     }
+    '/receive': {
+      id: '/receive'
+      path: '/receive'
+      fullPath: '/receive'
+      preLoaderRoute: typeof ReceiveLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/send': {
+      id: '/send'
+      path: '/send'
+      fullPath: '/send'
+      preLoaderRoute: typeof SendLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/transactionHistory': {
       id: '/transactionHistory'
       path: '/transactionHistory'
@@ -105,6 +133,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
   '/initial': typeof InitialLazyRoute
+  '/receive': typeof ReceiveLazyRoute
+  '/send': typeof SendLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
 }
 
@@ -113,6 +143,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
   '/initial': typeof InitialLazyRoute
+  '/receive': typeof ReceiveLazyRoute
+  '/send': typeof SendLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
 }
 
@@ -122,15 +154,39 @@ export interface FileRoutesById {
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
   '/initial': typeof InitialLazyRoute
+  '/receive': typeof ReceiveLazyRoute
+  '/send': typeof SendLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/home' | '/initial' | '/transactionHistory'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/home'
+    | '/initial'
+    | '/receive'
+    | '/send'
+    | '/transactionHistory'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/home' | '/initial' | '/transactionHistory'
-  id: '__root__' | '/' | '/about' | '/home' | '/initial' | '/transactionHistory'
+  to:
+    | '/'
+    | '/about'
+    | '/home'
+    | '/initial'
+    | '/receive'
+    | '/send'
+    | '/transactionHistory'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/home'
+    | '/initial'
+    | '/receive'
+    | '/send'
+    | '/transactionHistory'
   fileRoutesById: FileRoutesById
 }
 
@@ -139,6 +195,8 @@ export interface RootRouteChildren {
   AboutLazyRoute: typeof AboutLazyRoute
   HomeLazyRoute: typeof HomeLazyRoute
   InitialLazyRoute: typeof InitialLazyRoute
+  ReceiveLazyRoute: typeof ReceiveLazyRoute
+  SendLazyRoute: typeof SendLazyRoute
   TransactionHistoryLazyRoute: typeof TransactionHistoryLazyRoute
 }
 
@@ -147,6 +205,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutLazyRoute: AboutLazyRoute,
   HomeLazyRoute: HomeLazyRoute,
   InitialLazyRoute: InitialLazyRoute,
+  ReceiveLazyRoute: ReceiveLazyRoute,
+  SendLazyRoute: SendLazyRoute,
   TransactionHistoryLazyRoute: TransactionHistoryLazyRoute,
 }
 
@@ -164,6 +224,8 @@ export const routeTree = rootRoute
         "/about",
         "/home",
         "/initial",
+        "/receive",
+        "/send",
         "/transactionHistory"
       ]
     },
@@ -178,6 +240,12 @@ export const routeTree = rootRoute
     },
     "/initial": {
       "filePath": "initial.lazy.tsx"
+    },
+    "/receive": {
+      "filePath": "receive.lazy.tsx"
+    },
+    "/send": {
+      "filePath": "send.lazy.tsx"
     },
     "/transactionHistory": {
       "filePath": "transactionHistory.lazy.tsx"

@@ -7,6 +7,7 @@ export interface CardDetails {
   };
   content: Detail;
   detail: Detail;
+  address?: string;
   children?: React.ReactNode;
 }
 
@@ -15,7 +16,10 @@ export default function TransactionReceived(props: CardDetails) {
     <Card>
       <CardIcon>
         <div className="w-12 h-12">
-          <img className="object-fit rounded-full" src={props.image.url} />
+          <img
+            className="w-full h-full object-cover rounded-full rounded-full"
+            src={props.image.url}
+          />
         </div>
       </CardIcon>
       <CardBody>
@@ -30,7 +34,7 @@ export default function TransactionReceived(props: CardDetails) {
           </div>
           <div className="text-end detail">
             <Typography tag="p" variant={'title'} className="text-right text-green">
-              +{props.detail.title} USDT
+              +{props.detail.title}
             </Typography>
             <Typography tag="p" variant={'subtitle'} className="text-right text-green">
               {props.detail.subtitle}
