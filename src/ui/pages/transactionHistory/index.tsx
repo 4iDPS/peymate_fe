@@ -6,6 +6,7 @@ import { mockApi } from '@/api/mock/mockApi';
 import TransactionSent from '@/ui/widgets/TransactionSentCard';
 import TransactionReceived, { CardDetails } from '@/ui/widgets/TransactionReceivedCard';
 import Typography from '@/ui/components/Typography';
+import { format } from 'date-fns';
 
 const handleTransactionResponse = (response: any[]) => {
   const transactions: CardDetails[] = response.map(res => {
@@ -15,7 +16,7 @@ const handleTransactionResponse = (response: any[]) => {
       },
       content: {
         title: res.name,
-        subtitle: res.date,
+        subtitle: format(new Date(res.date), 'yyyy/MM/dd hh:mm:ss a'),
       },
       detail: {
         title: res.amount,
