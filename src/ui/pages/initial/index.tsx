@@ -1,24 +1,11 @@
 import { useNavigate } from '@tanstack/react-router';
 import { miniApp, openLink, useLaunchParams } from '@telegram-apps/sdk-react';
 import { Button } from '@/ui/components/Button';
-import { useEffect } from 'react';
 import Typography from '@/ui/components/Typography';
 
 export default function Initial() {
   const lp = useLaunchParams();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (lp.startParam === 'login_success') {
-      navigate({ to: '/home' });
-    } else {
-      const user = lp.initData?.user;
-      if (!user) {
-        alert('User not found');
-        return;
-      }
-    }
-  }, [lp.startParam]);
 
   const authenticateII = () => {
     const user = lp.initData?.user;

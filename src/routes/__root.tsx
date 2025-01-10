@@ -1,6 +1,5 @@
 import React, { Suspense } from 'react';
 import { createRootRoute, Outlet } from '@tanstack/react-router';
-import TelegramDebugPanel from '@/ui/components/TelegramDebugPanel';
 import { Container } from '@/ui/components/Container';
 
 const TanStackRouterDevtools =
@@ -18,7 +17,6 @@ const TanStackRouterDevtools =
 export const Route = createRootRoute({
   component: () => (
     <>
-      {/* <TelegramDebugPanel /> */}
       <Container>
         <Outlet />
       </Container>
