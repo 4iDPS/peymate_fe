@@ -7,7 +7,6 @@ export interface CardDetails {
   };
   content: Detail;
   detail: Detail;
-  children?: React.ReactNode;
 }
 
 function TokenCard(props: CardDetails) {
@@ -30,7 +29,7 @@ function TokenCard(props: CardDetails) {
           </div>
           <div className="text-end detail">
             <Typography tag="p" variant={'title'} className="text-right">
-              ${props.detail.title}
+              {props.detail.title}
             </Typography>
             <Typography tag="p" variant={'subtitle'} className="text-right">
               {props.detail.subtitle}

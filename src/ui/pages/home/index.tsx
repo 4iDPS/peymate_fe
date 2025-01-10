@@ -1,27 +1,30 @@
-import { Button } from '@/ui/components/Button';
-// grab CANISTER_ID coming from the generated .env file
-import TransactionHistory from '@/ui/pages/transactionHistory';
-import { mockApi } from '@/api/mock/mockApi';
 import { useEffect, useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
+// grab CANISTER_ID coming from the generated .env file
+import { mockApi } from '@/api/mock/mockApi';
+
+import { Button } from '@/ui/components/Button';
 import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
+import TransactionHistory from '@/ui/pages/transactionHistory';
+
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
 import Typography from '@/ui/components/Typography';
 
-const handleTransactionResponse = (response: any[]) => {
+const handleTokenResponse = (response: any[]) => {
   const transactions = response.map(res => {
     return {
       image: {
-        url: 'https://cdn.shopify.com/s/files/1/0484/0009/t/68/assets/puppy-1679276175142.webp?v=1679276177',
+        url: res.icon,
         className: 'size-12',
       },
       content: {
-        title: res.currName,
-        subtitle: res.currCode,
+        title: res.tokenName,
+        subtitle: res.tokenCode,
       },
       detail: {
-        title: res.balance,
-        subtitle: res.balanceInUSD,
+        title: res.balance + ' ' + res.tokenCode,
+        subtitle: '$ ' + res.balanceInUSD,
       },
     };
   });
@@ -31,16 +34,20 @@ const handleTransactionResponse = (response: any[]) => {
 
 function Home() {
   const api = mockApi();
+  const navigate = useNavigate();
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
-  const balancePlaceHolder = 156;
+  const balancePlaceHolder = 500400;
   const getTokenList = async () => {
     try {
       const tokenResponse = await api.getTokenList();
-      const tokenList: CardDetails[] = handleTransactionResponse(tokenResponse?.data);
+      const tokenList: CardDetails[] = handleTokenResponse(tokenResponse?.data);
       setTokenList(tokenList);
     } catch (error) {
       console.log('error', error);
     }
+  };
+  const handleTransactionClick = (path: string) => {
+    navigate({ to: path });
   };
 
   useEffect(() => {
@@ -72,17 +79,25 @@ function Home() {
           </div>
         </div>
         <div className="flex justify-center">
-          <Button size="icon" className="bg-tg-button text-tg-title text-sm w-3/6 mr-1.5">
+          <Button
+            onClick={() => handleTransactionClick('/send')}
+            size="icon"
+            className="bg-tg-button text-tg-title text-sm w-3/6 mr-1.5"
+          >
             <ArrowUp />
             <Typography tag="span">Send</Typography>
           </Button>
-          <Button size="icon" className="bg-tg-button text-tg-title text-sm w-3/6 ml-1.5">
+          <Button
+            onClick={() => handleTransactionClick('/receive')}
+            size="icon"
+            className="bg-tg-button text-tg-title text-sm w-3/6 ml-1.5"
+          >
             <ArrowDown />
             <Typography tag="span">Receive</Typography>
           </Button>
         </div>
       </div>
-      <div className="py-2.5">
+      <div className="py-3.5 flex flex-col gap-2.5">
         {tokenList.map((t, i) => {
           return (
             <TokenCard key={i} image={t.image} content={t.content} detail={t.detail}></TokenCard>
