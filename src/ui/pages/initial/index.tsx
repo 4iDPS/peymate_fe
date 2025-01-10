@@ -27,7 +27,7 @@ export default function Initial() {
   };
 
   return (
-    <div className="h-full w-full flex flex-col items-center justify-center py-4">
+    <div className="h-full w-full flex flex-col items-center justify-center pt-4 pb-8">
       <div className="flex flex-col items-center justify-center mt-auto gap-12 w-72">
         <div className="flex items-center justify-center overflow-hidden">
           <img
@@ -43,7 +43,7 @@ export default function Initial() {
         </div>
       </div>
       <Button
-        className="mt-auto mb-4"
+        className="mt-auto"
         onClick={() => {
           navigate({ to: '/home' });
         }}
