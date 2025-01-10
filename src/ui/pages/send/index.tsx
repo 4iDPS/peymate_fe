@@ -2,10 +2,12 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import { mockApi } from '@/api/mock/mockApi';
 import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
-import ToLeft from '@/assets/icons/ToRight';
+import ToRight from '@/assets/icons/ToRight';
 import Typography from '@/ui/components/Typography';
+import { useNavigate } from '@tanstack/react-router';
 
 interface SendTokenCardProps {
+  code: string;
   image: {
     url: string;
   };
@@ -15,6 +17,7 @@ interface SendTokenCardProps {
 const handleTransactionResponse = (response: any[]) => {
   const transactions: SendTokenCardProps[] = response.map(res => {
     return {
+      code: res.tokenCode,
       image: {
         url: res.icon,
       },
@@ -30,7 +33,10 @@ const handleTransactionResponse = (response: any[]) => {
 
 export default function Send() {
   const api = mockApi();
+  const navigate = useNavigate();
+
   const [tokenList, setTokenList] = useState<SendTokenCardProps[]>([]);
+
   const getTokenList = async () => {
     try {
       const tokenResponse = await api.getTokenList();
@@ -44,6 +50,7 @@ export default function Send() {
   useEffect(() => {
     getTokenList();
   }, []);
+
   return (
     <div className="w-full">
       <Typography tag="p" variant={'title'} className="text-left py-3">
@@ -52,24 +59,20 @@ export default function Send() {
       <div className="rounded-2xl bg-tg-background">
         {tokenList.map(t => {
           return (
-            <Card>
-              <CardIcon>
-                <div className="w-12 h-12">
-                  <img className="object-fit rounded-full" src={t.image.url} />
-                </div>
+            <Card onClick={() => navigate({ to: '/send/$tokenId', params: { tokenId: t.code } })}>
+              <CardIcon className="w-12 h-12">
+                <img className="object-fit rounded-full" src={t.image.url} />
               </CardIcon>
-              <CardBody>
-                <div className="flex justify-between card-main-content items-center">
-                  <div className="content">
-                    <Typography tag="p" variant={'title'} className="text-left">
-                      {t.content.title}
-                    </Typography>
-                    <Typography tag="p" variant={'subtitle'} className="text-left">
-                      {t.content.subtitle}
-                    </Typography>
-                  </div>
-                  <ToLeft />
+              <CardBody className="flex justify-between card-main-content items-center">
+                <div className="content">
+                  <Typography tag="p" variant={'title'} className="text-left">
+                    {t.content.title}
+                  </Typography>
+                  <Typography tag="p" variant={'subtitle'} className="text-left">
+                    {t.content.subtitle}
+                  </Typography>
                 </div>
+                <ToRight />
               </CardBody>
             </Card>
           );
