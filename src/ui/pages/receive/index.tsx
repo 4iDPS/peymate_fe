@@ -4,7 +4,7 @@ import { mockApi } from '@/api/mock/mockApi';
 
 import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
 
-import ToLeft from '@/assets/icons/ToLeft';
+import ToLeft from '@/assets/icons/ToRight';
 import Typography from '@/ui/components/Typography';
 
 interface SendTokenCardProps {
