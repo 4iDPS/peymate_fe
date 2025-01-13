@@ -11,6 +11,7 @@ import TransactionReceived, {
   CardDetails as TransactionReceivedProps,
 } from '@/ui/widgets/TransactionReceivedCard';
 import CopyAction from '@/assets/icons/CopyAction';
+import { Slots } from '@/ui/components/Slots';
 
 type TransactionListProps = TransactionReceivedProps[] | TransactionSentProps[];
 
@@ -84,7 +85,7 @@ function TransactionHistory() {
           </Typography>
         )}
       </div>
-      <div className="overflow-scroll">
+      <Slots className="overflow-scroll">
         {transactions.map((t, i) => {
           return t.detail.subtitle === 'Received' ? (
             <TransactionReceived key={i} image={t.image} content={t.content} detail={t.detail}>
@@ -118,7 +119,7 @@ function TransactionHistory() {
             </TransactionSent>
           );
         })}
-      </div>
+      </Slots>
     </div>
   );
 }

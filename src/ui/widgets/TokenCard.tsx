@@ -1,7 +1,10 @@
-import { Detail } from '@/ui/components/Card';
 import { Slots } from '@/ui/components/Slots';
 import Typography from '@/ui/components/Typography';
 
+type Detail = {
+  title: string;
+  subtitle: string;
+};
 export interface CardDetails {
   image: {
     url: string;
