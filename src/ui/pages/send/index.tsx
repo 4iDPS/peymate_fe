@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect, useState } from 'react';
 import { mockApi } from '@/api/mock/mockApi';
 import ToRight from '@/assets/icons/ToRight';
