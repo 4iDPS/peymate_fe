@@ -19,12 +19,12 @@ import { Route as SendTokenIdConfirmImport } from './routes/send_/$tokenId/confi
 // Create Virtual Routes
 
 const TransactionHistoryLazyImport = createFileRoute('/transactionHistory')()
-const ReceiveLazyImport = createFileRoute('/receive')()
 const InitialLazyImport = createFileRoute('/initial')()
 const HomeLazyImport = createFileRoute('/home')()
 const AboutLazyImport = createFileRoute('/about')()
 const IndexLazyImport = createFileRoute('/')()
 const SendIndexLazyImport = createFileRoute('/send/')()
+const ReceiveIndexLazyImport = createFileRoute('/receive/')()
 const ProfileViewLazyImport = createFileRoute('/profile/view')()
 const ProfileEditLazyImport = createFileRoute('/profile/edit')()
 
@@ -37,12 +37,6 @@ const TransactionHistoryLazyRoute = TransactionHistoryLazyImport.update({
 } as any).lazy(() =>
   import('./routes/transactionHistory.lazy').then((d) => d.Route),
 )
-
-const ReceiveLazyRoute = ReceiveLazyImport.update({
-  id: '/receive',
-  path: '/receive',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/receive.lazy').then((d) => d.Route))
 
 const InitialLazyRoute = InitialLazyImport.update({
   id: '/initial',
@@ -73,6 +67,12 @@ const SendIndexLazyRoute = SendIndexLazyImport.update({
   path: '/send/',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/send/index.lazy').then((d) => d.Route))
+
+const ReceiveIndexLazyRoute = ReceiveIndexLazyImport.update({
+  id: '/receive/',
+  path: '/receive/',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/receive/index.lazy').then((d) => d.Route))
 
 const ProfileViewLazyRoute = ProfileViewLazyImport.update({
   id: '/profile/view',
@@ -130,13 +130,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InitialLazyImport
       parentRoute: typeof rootRoute
     }
-    '/receive': {
-      id: '/receive'
-      path: '/receive'
-      fullPath: '/receive'
-      preLoaderRoute: typeof ReceiveLazyImport
-      parentRoute: typeof rootRoute
-    }
     '/transactionHistory': {
       id: '/transactionHistory'
       path: '/transactionHistory'
@@ -165,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileViewLazyImport
       parentRoute: typeof rootRoute
     }
+    '/receive/': {
+      id: '/receive/'
+      path: '/receive'
+      fullPath: '/receive'
+      preLoaderRoute: typeof ReceiveIndexLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/send/': {
       id: '/send/'
       path: '/send'
@@ -189,11 +189,11 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
   '/initial': typeof InitialLazyRoute
-  '/receive': typeof ReceiveLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/send/$tokenId': typeof SendTokenIdRoute
   '/profile/edit': typeof ProfileEditLazyRoute
   '/profile/view': typeof ProfileViewLazyRoute
+  '/receive': typeof ReceiveIndexLazyRoute
   '/send': typeof SendIndexLazyRoute
   '/send/$tokenId/confirm': typeof SendTokenIdConfirmRoute
 }
@@ -203,11 +203,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
   '/initial': typeof InitialLazyRoute
-  '/receive': typeof ReceiveLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/send/$tokenId': typeof SendTokenIdRoute
   '/profile/edit': typeof ProfileEditLazyRoute
   '/profile/view': typeof ProfileViewLazyRoute
+  '/receive': typeof ReceiveIndexLazyRoute
   '/send': typeof SendIndexLazyRoute
   '/send/$tokenId/confirm': typeof SendTokenIdConfirmRoute
 }
@@ -218,11 +218,11 @@ export interface FileRoutesById {
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
   '/initial': typeof InitialLazyRoute
-  '/receive': typeof ReceiveLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/send/$tokenId': typeof SendTokenIdRoute
   '/profile/edit': typeof ProfileEditLazyRoute
   '/profile/view': typeof ProfileViewLazyRoute
+  '/receive/': typeof ReceiveIndexLazyRoute
   '/send/': typeof SendIndexLazyRoute
   '/send_/$tokenId/confirm': typeof SendTokenIdConfirmRoute
 }
@@ -234,11 +234,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/home'
     | '/initial'
-    | '/receive'
     | '/transactionHistory'
     | '/send/$tokenId'
     | '/profile/edit'
     | '/profile/view'
+    | '/receive'
     | '/send'
     | '/send/$tokenId/confirm'
   fileRoutesByTo: FileRoutesByTo
@@ -247,11 +247,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/home'
     | '/initial'
-    | '/receive'
     | '/transactionHistory'
     | '/send/$tokenId'
     | '/profile/edit'
     | '/profile/view'
+    | '/receive'
     | '/send'
     | '/send/$tokenId/confirm'
   id:
@@ -260,11 +260,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/home'
     | '/initial'
-    | '/receive'
     | '/transactionHistory'
     | '/send/$tokenId'
     | '/profile/edit'
     | '/profile/view'
+    | '/receive/'
     | '/send/'
     | '/send_/$tokenId/confirm'
   fileRoutesById: FileRoutesById
@@ -275,11 +275,11 @@ export interface RootRouteChildren {
   AboutLazyRoute: typeof AboutLazyRoute
   HomeLazyRoute: typeof HomeLazyRoute
   InitialLazyRoute: typeof InitialLazyRoute
-  ReceiveLazyRoute: typeof ReceiveLazyRoute
   TransactionHistoryLazyRoute: typeof TransactionHistoryLazyRoute
   SendTokenIdRoute: typeof SendTokenIdRoute
   ProfileEditLazyRoute: typeof ProfileEditLazyRoute
   ProfileViewLazyRoute: typeof ProfileViewLazyRoute
+  ReceiveIndexLazyRoute: typeof ReceiveIndexLazyRoute
   SendIndexLazyRoute: typeof SendIndexLazyRoute
   SendTokenIdConfirmRoute: typeof SendTokenIdConfirmRoute
 }
@@ -289,11 +289,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutLazyRoute: AboutLazyRoute,
   HomeLazyRoute: HomeLazyRoute,
   InitialLazyRoute: InitialLazyRoute,
-  ReceiveLazyRoute: ReceiveLazyRoute,
   TransactionHistoryLazyRoute: TransactionHistoryLazyRoute,
   SendTokenIdRoute: SendTokenIdRoute,
   ProfileEditLazyRoute: ProfileEditLazyRoute,
   ProfileViewLazyRoute: ProfileViewLazyRoute,
+  ReceiveIndexLazyRoute: ReceiveIndexLazyRoute,
   SendIndexLazyRoute: SendIndexLazyRoute,
   SendTokenIdConfirmRoute: SendTokenIdConfirmRoute,
 }
@@ -312,11 +312,11 @@ export const routeTree = rootRoute
         "/about",
         "/home",
         "/initial",
-        "/receive",
         "/transactionHistory",
         "/send/$tokenId",
         "/profile/edit",
         "/profile/view",
+        "/receive/",
         "/send/",
         "/send_/$tokenId/confirm"
       ]
@@ -333,9 +333,6 @@ export const routeTree = rootRoute
     "/initial": {
       "filePath": "initial.lazy.tsx"
     },
-    "/receive": {
-      "filePath": "receive.lazy.tsx"
-    },
     "/transactionHistory": {
       "filePath": "transactionHistory.lazy.tsx"
     },
@@ -347,6 +344,9 @@ export const routeTree = rootRoute
     },
     "/profile/view": {
       "filePath": "profile/view.lazy.tsx"
+    },
+    "/receive/": {
+      "filePath": "receive/index.lazy.tsx"
     },
     "/send/": {
       "filePath": "send/index.lazy.tsx"

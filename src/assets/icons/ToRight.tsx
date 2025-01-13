@@ -6,9 +6,9 @@ function ToLeft() {
       <path
         d="M1 1L6 6L1 11"
         stroke="#AAAAAA"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

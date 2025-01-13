@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
 
 import { mockApi } from '@/api/mock/mockApi';
 
@@ -7,6 +8,7 @@ import Typography from '@/ui/components/Typography';
 import { Slots } from '@/ui/components/Slots';
 
 interface SendTokenCardProps {
+  code: string;
   image: {
     url: string;
   };
@@ -19,6 +21,7 @@ interface SendTokenCardProps {
 const handleTransactionResponse = (response: any[]) => {
   const transactions: SendTokenCardProps[] = response.map(res => {
     return {
+      code: res.tokenCode,
       image: {
         url: res.icon,
       },
@@ -34,6 +37,7 @@ const handleTransactionResponse = (response: any[]) => {
 
 export default function Receive() {
   const api = mockApi();
+  const navigate = useNavigate();
   const [tokenList, setTokenList] = useState<SendTokenCardProps[]>([]);
   const getTokenList = async () => {
     try {
@@ -50,8 +54,8 @@ export default function Receive() {
   }, []);
   return (
     <div className="w-full">
-      <Typography tag="p" variant={'title'} className="text-left py-3">
-        Choose asset to send
+      <Typography tag="p" variant={'title'} className="text-left p-3">
+        Choose asset to receive
       </Typography>
       <Slots>
         {tokenList.map(t => {
