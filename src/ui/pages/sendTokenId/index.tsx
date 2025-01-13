@@ -1,32 +1,115 @@
 import { Button } from '@/ui/components/Button';
+import { FormField, FormItem, FormControl, Form } from '@/ui/components/Form';
+import { Input } from '@/ui/components/Input';
+import { Slots } from '@/ui/components/Slots';
 import Typography from '@/ui/components/Typography';
+import { InformationViewField } from '@/ui/widgets/InformationViewField';
+import QRScannerButton from '@/ui/widgets/QRScannerButton';
+import { decimalSchema } from '@/utils/schemas/form/decimalSchema';
+import { textSchema } from '@/utils/schemas/form/textSchema';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useLoaderData, useNavigate } from '@tanstack/react-router';
+import Decimal from 'decimal.js';
+import { useForm } from 'react-hook-form';
+import * as yup from 'yup';
+
+const userProfileSchema = yup.object({
+  walletAddress: textSchema.required().default(''),
+  amount: decimalSchema.required().default(() => new Decimal(0)),
+  memo: textSchema.default(''),
+});
 
 export default function SendTokenId() {
   const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send/$tokenId' });
 
-  return (
-    <div className="flex flex-col w-full pt-4 pb-8">
-      <Typography tag="h1" className="mb-auto">
-        {loaderData.tokenId}
-      </Typography>
+  const form = useForm({
+    mode: 'onChange',
+    resolver: yupResolver(userProfileSchema),
+  });
 
-      <Button
-        size={'icon'}
-        onClick={() => {
-          navigate({
-            to: '/send/$tokenId/confirm',
-            params: {
-              tokenId: loaderData.tokenId,
-            },
-          });
-        }}
-      >
-        <Typography tag="span" size="semibold">
+  return (
+    <Form {...form}>
+      <div className="flex flex-col w-full pt-4 pb-8">
+        <Slots className="mb-4">
+          <Slots.Slot>
+            <Slots.Slot.SlotContent>
+              <InformationViewField
+                heading="Current Balance"
+                description={'10 ' + loaderData.tokenId}
+              />
+            </Slots.Slot.SlotContent>
+          </Slots.Slot>
+        </Slots>
+
+        <Slots className="mb-auto">
+          <Slots.Slot>
+            <Slots.Slot.SlotContent>
+              <FormField
+                control={form.control}
+                name="walletAddress"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input placeholder="Recipient address" {...field} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <QRScannerButton className="p-0 w-[48px]" />
+            </Slots.Slot.SlotContent>
+          </Slots.Slot>
+
+          <Slots.Slot>
+            <Slots.Slot.SlotContent>
+              <FormField
+                control={form.control}
+                name="amount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input placeholder="Send amount" {...field} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <Typography tag="span">{loaderData.tokenId}</Typography>
+            </Slots.Slot.SlotContent>
+          </Slots.Slot>
+
+          <Slots.Slot>
+            <Slots.Slot.SlotContent>
+              <FormField
+                control={form.control}
+                name="memo"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input placeholder="Memo (optional)" {...field} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+            </Slots.Slot.SlotContent>
+          </Slots.Slot>
+        </Slots>
+
+        <Button
+          size={'icon'}
+          onClick={() => {
+            navigate({
+              to: '/send/$tokenId/confirm',
+              params: {
+                tokenId: loaderData.tokenId,
+              },
+            });
+          }}
+        >
           Continue
-        </Typography>
-      </Button>
-    </div>
+        </Button>
+      </div>
+    </Form>
   );
 }
