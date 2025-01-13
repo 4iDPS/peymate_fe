@@ -1,6 +1,7 @@
 import { Button } from '@/ui/components/Button';
 import { FormField, FormItem, FormControl, Form } from '@/ui/components/Form';
 import { Input } from '@/ui/components/Input';
+import NumberInput from '@/ui/components/NumberInput';
 import { Slots } from '@/ui/components/Slots';
 import Typography from '@/ui/components/Typography';
 import { InformationViewField } from '@/ui/widgets/InformationViewField';
@@ -69,7 +70,14 @@ export default function SendTokenId() {
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Input placeholder="Send amount" {...field} />
+                      <NumberInput
+                        placeholder="Send amount"
+                        value={field.value}
+                        onBlur={value => {
+                          field.onChange(value);
+                        }}
+                        className="text-left"
+                      />
                     </FormControl>
                   </FormItem>
                 )}

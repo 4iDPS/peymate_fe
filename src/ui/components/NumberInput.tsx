@@ -9,7 +9,7 @@ export type NumberInputProps = Omit<
   'value' | 'onChange' | 'onBlur' | 'decimalsLimit'
 > & {
   value: Decimal;
-  decimalsLimit: number;
+  decimalsLimit?: number;
   onBlur?: (value: Decimal) => void;
   onCustomFocus?: () => void;
   error?: boolean;
