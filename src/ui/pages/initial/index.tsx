@@ -1,11 +1,9 @@
-import { useNavigate } from '@tanstack/react-router';
 import { miniApp, openLink, useLaunchParams } from '@telegram-apps/sdk-react';
 import { Button } from '@/ui/components/Button';
 import Typography from '@/ui/components/Typography';
 
 export default function Initial() {
   const lp = useLaunchParams();
-  const navigate = useNavigate();
 
   const authenticateII = () => {
     const user = lp.initData?.user;
@@ -45,7 +43,7 @@ export default function Initial() {
       <Button
         className="mt-auto"
         onClick={() => {
-          navigate({ to: '/home' });
+          authenticateII();
         }}
       >
         <Typography tag="span" variant="button" size="semibold">
