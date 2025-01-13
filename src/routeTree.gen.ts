@@ -14,6 +14,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as SendTokenIdImport } from './routes/send/$tokenId'
+import { Route as SendTokenIdConfirmImport } from './routes/send_/$tokenId/confirm'
 
 // Create Virtual Routes
 
@@ -91,6 +92,12 @@ const SendTokenIdRoute = SendTokenIdImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const SendTokenIdConfirmRoute = SendTokenIdConfirmImport.update({
+  id: '/send_/$tokenId/confirm',
+  path: '/send/$tokenId/confirm',
+  getParentRoute: () => rootRoute,
+} as any)
+
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
@@ -165,6 +172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SendIndexLazyImport
       parentRoute: typeof rootRoute
     }
+    '/send_/$tokenId/confirm': {
+      id: '/send_/$tokenId/confirm'
+      path: '/send/$tokenId/confirm'
+      fullPath: '/send/$tokenId/confirm'
+      preLoaderRoute: typeof SendTokenIdConfirmImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -181,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/profile/edit': typeof ProfileEditLazyRoute
   '/profile/view': typeof ProfileViewLazyRoute
   '/send': typeof SendIndexLazyRoute
+  '/send/$tokenId/confirm': typeof SendTokenIdConfirmRoute
 }
 
 export interface FileRoutesByTo {
@@ -194,6 +209,7 @@ export interface FileRoutesByTo {
   '/profile/edit': typeof ProfileEditLazyRoute
   '/profile/view': typeof ProfileViewLazyRoute
   '/send': typeof SendIndexLazyRoute
+  '/send/$tokenId/confirm': typeof SendTokenIdConfirmRoute
 }
 
 export interface FileRoutesById {
@@ -208,6 +224,7 @@ export interface FileRoutesById {
   '/profile/edit': typeof ProfileEditLazyRoute
   '/profile/view': typeof ProfileViewLazyRoute
   '/send/': typeof SendIndexLazyRoute
+  '/send_/$tokenId/confirm': typeof SendTokenIdConfirmRoute
 }
 
 export interface FileRouteTypes {
@@ -223,6 +240,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/profile/view'
     | '/send'
+    | '/send/$tokenId/confirm'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -235,6 +253,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/profile/view'
     | '/send'
+    | '/send/$tokenId/confirm'
   id:
     | '__root__'
     | '/'
@@ -247,6 +266,7 @@ export interface FileRouteTypes {
     | '/profile/edit'
     | '/profile/view'
     | '/send/'
+    | '/send_/$tokenId/confirm'
   fileRoutesById: FileRoutesById
 }
 
@@ -261,6 +281,7 @@ export interface RootRouteChildren {
   ProfileEditLazyRoute: typeof ProfileEditLazyRoute
   ProfileViewLazyRoute: typeof ProfileViewLazyRoute
   SendIndexLazyRoute: typeof SendIndexLazyRoute
+  SendTokenIdConfirmRoute: typeof SendTokenIdConfirmRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -274,6 +295,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileEditLazyRoute: ProfileEditLazyRoute,
   ProfileViewLazyRoute: ProfileViewLazyRoute,
   SendIndexLazyRoute: SendIndexLazyRoute,
+  SendTokenIdConfirmRoute: SendTokenIdConfirmRoute,
 }
 
 export const routeTree = rootRoute
@@ -295,7 +317,8 @@ export const routeTree = rootRoute
         "/send/$tokenId",
         "/profile/edit",
         "/profile/view",
-        "/send/"
+        "/send/",
+        "/send_/$tokenId/confirm"
       ]
     },
     "/": {
@@ -327,6 +350,9 @@ export const routeTree = rootRoute
     },
     "/send/": {
       "filePath": "send/index.lazy.tsx"
+    },
+    "/send_/$tokenId/confirm": {
+      "filePath": "send_/$tokenId/confirm.tsx"
     }
   }
 }

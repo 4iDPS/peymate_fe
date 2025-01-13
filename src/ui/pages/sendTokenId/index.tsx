@@ -1,8 +1,9 @@
 import { Button } from '@/ui/components/Button';
 import Typography from '@/ui/components/Typography';
-import { useLoaderData } from '@tanstack/react-router';
+import { useLoaderData, useNavigate } from '@tanstack/react-router';
 
 export default function SendTokenId() {
+  const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send/$tokenId' });
 
   return (
@@ -14,7 +15,12 @@ export default function SendTokenId() {
       <Button
         size={'icon'}
         onClick={() => {
-          // TODO: do navigate here
+          navigate({
+            to: '/send/$tokenId/confirm',
+            params: {
+              tokenId: loaderData.tokenId,
+            },
+          });
         }}
       >
         Continue
