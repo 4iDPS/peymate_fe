@@ -15,6 +15,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as SendTokenIdImport } from './routes/send/$tokenId'
 import { Route as ReceiveTokenIdImport } from './routes/receive/$tokenId'
+import { Route as SendTokenIdResultImport } from './routes/send_/$tokenId/result'
 import { Route as SendTokenIdConfirmImport } from './routes/send_/$tokenId/confirm'
 
 // Create Virtual Routes
@@ -96,6 +97,12 @@ const SendTokenIdRoute = SendTokenIdImport.update({
 const ReceiveTokenIdRoute = ReceiveTokenIdImport.update({
   id: '/receive/$tokenId',
   path: '/receive/$tokenId',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const SendTokenIdResultRoute = SendTokenIdResultImport.update({
+  id: '/send_/$tokenId/result',
+  path: '/send/$tokenId/result',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -193,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SendTokenIdConfirmImport
       parentRoute: typeof rootRoute
     }
+    '/send_/$tokenId/result': {
+      id: '/send_/$tokenId/result'
+      path: '/send/$tokenId/result'
+      fullPath: '/send/$tokenId/result'
+      preLoaderRoute: typeof SendTokenIdResultImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -211,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/receive': typeof ReceiveIndexLazyRoute
   '/send': typeof SendIndexLazyRoute
   '/send/$tokenId/confirm': typeof SendTokenIdConfirmRoute
+  '/send/$tokenId/result': typeof SendTokenIdResultRoute
 }
 
 export interface FileRoutesByTo {
@@ -226,6 +241,7 @@ export interface FileRoutesByTo {
   '/receive': typeof ReceiveIndexLazyRoute
   '/send': typeof SendIndexLazyRoute
   '/send/$tokenId/confirm': typeof SendTokenIdConfirmRoute
+  '/send/$tokenId/result': typeof SendTokenIdResultRoute
 }
 
 export interface FileRoutesById {
@@ -242,6 +258,7 @@ export interface FileRoutesById {
   '/receive/': typeof ReceiveIndexLazyRoute
   '/send/': typeof SendIndexLazyRoute
   '/send_/$tokenId/confirm': typeof SendTokenIdConfirmRoute
+  '/send_/$tokenId/result': typeof SendTokenIdResultRoute
 }
 
 export interface FileRouteTypes {
@@ -259,6 +276,7 @@ export interface FileRouteTypes {
     | '/receive'
     | '/send'
     | '/send/$tokenId/confirm'
+    | '/send/$tokenId/result'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -273,6 +291,7 @@ export interface FileRouteTypes {
     | '/receive'
     | '/send'
     | '/send/$tokenId/confirm'
+    | '/send/$tokenId/result'
   id:
     | '__root__'
     | '/'
@@ -287,6 +306,7 @@ export interface FileRouteTypes {
     | '/receive/'
     | '/send/'
     | '/send_/$tokenId/confirm'
+    | '/send_/$tokenId/result'
   fileRoutesById: FileRoutesById
 }
 
@@ -303,6 +323,7 @@ export interface RootRouteChildren {
   ReceiveIndexLazyRoute: typeof ReceiveIndexLazyRoute
   SendIndexLazyRoute: typeof SendIndexLazyRoute
   SendTokenIdConfirmRoute: typeof SendTokenIdConfirmRoute
+  SendTokenIdResultRoute: typeof SendTokenIdResultRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -318,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReceiveIndexLazyRoute: ReceiveIndexLazyRoute,
   SendIndexLazyRoute: SendIndexLazyRoute,
   SendTokenIdConfirmRoute: SendTokenIdConfirmRoute,
+  SendTokenIdResultRoute: SendTokenIdResultRoute,
 }
 
 export const routeTree = rootRoute
@@ -341,7 +363,8 @@ export const routeTree = rootRoute
         "/profile/view",
         "/receive/",
         "/send/",
-        "/send_/$tokenId/confirm"
+        "/send_/$tokenId/confirm",
+        "/send_/$tokenId/result"
       ]
     },
     "/": {
@@ -379,6 +402,9 @@ export const routeTree = rootRoute
     },
     "/send_/$tokenId/confirm": {
       "filePath": "send_/$tokenId/confirm.tsx"
+    },
+    "/send_/$tokenId/result": {
+      "filePath": "send_/$tokenId/result.tsx"
     }
   }
 }
