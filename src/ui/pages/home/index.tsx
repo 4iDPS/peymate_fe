@@ -33,6 +33,7 @@ const handleTokenResponse = (response: any[]) => {
 };
 
 function Home() {
+  const navigate = useNavigate();
   const api = mockApi();
   const navigate = useNavigate();
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
@@ -57,7 +58,7 @@ function Home() {
   return (
     <main className="w-full">
       <div className="text-center">
-        <div className="p-2.5 flex justify-end">
+        <div className="p-2.5 flex justify-end" onClick={() => navigate({ to: '/profile/view' })}>
           <div className="w-8 h-8">
             <img
               className="object-fit rounded-full right-0"
