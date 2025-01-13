@@ -27,6 +27,7 @@ export default {
           subtitle: 'var(--subtitle)',
           button: 'var(--button)',
           'button-text': 'var(--button-text)',
+          border: 'rgba(var(--border))',
         },
         blue: '#2990FF',
         green: '#32E55E',
