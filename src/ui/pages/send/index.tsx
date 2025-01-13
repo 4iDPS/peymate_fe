@@ -1,17 +1,20 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import { mockApi } from '@/api/mock/mockApi';
-import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
 import ToRight from '@/assets/icons/ToRight';
 import Typography from '@/ui/components/Typography';
 import { useNavigate } from '@tanstack/react-router';
+import { Slots } from '@/ui/components/Slots';
 
 interface SendTokenCardProps {
   code: string;
   image: {
     url: string;
   };
-  content: Detail;
+  content: {
+    title: string;
+    subtitle: string;
+  };
 }
 
 const handleTransactionResponse = (response: any[]) => {
@@ -56,14 +59,19 @@ export default function Send() {
       <Typography tag="p" variant={'title'} className="text-left py-3">
         Choose asset to send
       </Typography>
-      <div className="rounded-2xl bg-tg-background">
+      <Slots className="rounded-2xl bg-tg-background">
         {tokenList.map(t => {
           return (
-            <Card onClick={() => navigate({ to: '/send/$tokenId', params: { tokenId: t.code } })}>
-              <CardIcon className="w-12 h-12">
-                <img className="object-fit rounded-full" src={t.image.url} />
-              </CardIcon>
-              <CardBody className="flex justify-between card-main-content items-center">
+            <Slots.Slot
+              className="cursor-pointer"
+              onClick={() => navigate({ to: '/send/$tokenId', params: { tokenId: t.code } })}
+            >
+              <Slots.Slot.SlotMarker>
+                <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
+                  <img className="object-fit rounded-full" src={t.image.url} />
+                </div>
+              </Slots.Slot.SlotMarker>
+              <Slots.Slot.SlotContent className="flex justify-between card-main-content items-center">
                 <div className="content">
                   <Typography tag="p" variant={'title'} className="text-left">
                     {t.content.title}
@@ -73,11 +81,11 @@ export default function Send() {
                   </Typography>
                 </div>
                 <ToRight />
-              </CardBody>
-            </Card>
+              </Slots.Slot.SlotContent>
+            </Slots.Slot>
           );
         })}
-      </div>
+      </Slots>
     </div>
   );
 }

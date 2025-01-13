@@ -2,16 +2,18 @@ import { useEffect, useState } from 'react';
 
 import { mockApi } from '@/api/mock/mockApi';
 
-import { Card, CardIcon, CardBody, Detail } from '@/ui/components/Card';
-
 import ToLeft from '@/assets/icons/ToRight';
 import Typography from '@/ui/components/Typography';
+import { Slots } from '@/ui/components/Slots';
 
 interface SendTokenCardProps {
   image: {
     url: string;
   };
-  content: Detail;
+  content: {
+    title: string;
+    subtitle: string;
+  };
 }
 
 const handleTransactionResponse = (response: any[]) => {
@@ -51,32 +53,30 @@ export default function Receive() {
       <Typography tag="p" variant={'title'} className="text-left py-3">
         Choose asset to send
       </Typography>
-      <div className="rounded-2xl bg-tg-background">
+      <Slots>
         {tokenList.map(t => {
           return (
-            <Card>
-              <CardIcon>
-                <div className="w-12 h-12">
-                  <img className="object-fit rounded-full" src={t.image.url} />
+            <Slots.Slot>
+              <Slots.Slot.SlotMarker>
+                <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
+                  <img className="object-fit" src={t.image.url} />
                 </div>
-              </CardIcon>
-              <CardBody>
-                <div className="flex justify-between card-main-content items-center">
-                  <div className="content">
-                    <Typography tag="p" variant={'title'} className="text-left">
-                      {t.content.title}
-                    </Typography>
-                    <Typography tag="p" variant={'subtitle'} className="text-left">
-                      {t.content.subtitle}
-                    </Typography>
-                  </div>
-                  <ToLeft />
+              </Slots.Slot.SlotMarker>
+              <Slots.Slot.SlotContent className="flex justify-between card-main-content items-center">
+                <div className="content">
+                  <Typography tag="p" variant={'title'} className="text-left">
+                    {t.content.title}
+                  </Typography>
+                  <Typography tag="p" variant={'subtitle'} className="text-left">
+                    {t.content.subtitle}
+                  </Typography>
                 </div>
-              </CardBody>
-            </Card>
+                <ToLeft />
+              </Slots.Slot.SlotContent>
+            </Slots.Slot>
           );
         })}
-      </div>
+      </Slots>
     </div>
   );
 }
