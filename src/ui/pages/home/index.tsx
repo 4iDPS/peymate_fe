@@ -35,7 +35,6 @@ const handleTokenResponse = (response: any[]) => {
 function Home() {
   const navigate = useNavigate();
   const api = mockApi();
-  const navigate = useNavigate();
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
   const balancePlaceHolder = 500400;
   const getTokenList = async () => {
