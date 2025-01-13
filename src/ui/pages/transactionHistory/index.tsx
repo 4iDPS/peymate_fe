@@ -58,7 +58,7 @@ function TransactionHistory() {
   const copyAddress = (value: string) => {
     navigator.clipboard.writeText(value);
 
-    alert('Copied the text: ' + value);
+    alert('Copied address: ' + value);
   };
 
   const handleNextClick = () => {

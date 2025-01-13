@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect, useState } from 'react';
 import { mockApi } from '@/api/mock/mockApi';
 import ToRight from '@/assets/icons/ToRight';
@@ -60,9 +59,10 @@ export default function Send() {
         Choose asset to send
       </Typography>
       <Slots className="rounded-2xl bg-tg-background">
-        {tokenList.map(t => {
+        {tokenList.map((t, i) => {
           return (
             <Slots.Slot
+              key={i}
               className="cursor-pointer"
               onClick={() => navigate({ to: '/send/$tokenId', params: { tokenId: t.code } })}
             >
