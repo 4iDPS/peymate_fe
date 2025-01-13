@@ -16,10 +16,7 @@ export default function TransactionReceived(props: CardDetails) {
     <Card>
       <CardIcon>
         <div className="w-12 h-12">
-          <img
-            className="w-full h-full object-cover rounded-full rounded-full"
-            src={props.image.url}
-          />
+          <img className="w-full h-full object-cover rounded-full" src={props.image.url} />
         </div>
       </CardIcon>
       <CardBody>

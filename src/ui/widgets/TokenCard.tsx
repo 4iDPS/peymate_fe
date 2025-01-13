@@ -1,4 +1,5 @@
-import { Card, CardBody, CardIcon, Detail } from '@/ui/components/Card';
+import { Detail } from '@/ui/components/Card';
+import { Slots } from '@/ui/components/Slots';
 import Typography from '@/ui/components/Typography';
 
 export interface CardDetails {
@@ -11,14 +12,14 @@ export interface CardDetails {
 
 function TokenCard(props: CardDetails) {
   return (
-    <Card>
-      <CardIcon>
-        <div className="w-10 h-10">
-          <img className="object-fit rounded-full" src={props.image.url} />
-        </div>
-      </CardIcon>
-      <CardBody>
-        <div className="flex justify-between card-main-content">
+    <Slots>
+      <Slots.Slot>
+        <Slots.Slot.SlotMarker>
+          <div className="w-10 h-10 rounded-full overflow-hidden mr-4">
+            <img className="object-fit" src={props.image.url} />
+          </div>
+        </Slots.Slot.SlotMarker>
+        <Slots.Slot.SlotContent className="flex justify-between card-main-content w-full">
           <div className="content">
             <Typography tag="p" variant={'title'} className="text-left">
               {props.content.title}
@@ -35,9 +36,9 @@ function TokenCard(props: CardDetails) {
               {props.detail.subtitle}
             </Typography>
           </div>
-        </div>
-      </CardBody>
-    </Card>
+        </Slots.Slot.SlotContent>
+      </Slots.Slot>
+    </Slots>
   );
 }
 
