@@ -1,6 +1,3 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-
 echo "[Husky]: Running linting and formatting"
 npm run format
 
