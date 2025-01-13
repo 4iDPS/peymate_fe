@@ -24,6 +24,8 @@ const HomeLazyImport = createFileRoute('/home')()
 const AboutLazyImport = createFileRoute('/about')()
 const IndexLazyImport = createFileRoute('/')()
 const SendIndexLazyImport = createFileRoute('/send/')()
+const ProfileViewLazyImport = createFileRoute('/profile/view')()
+const ProfileEditLazyImport = createFileRoute('/profile/edit')()
 
 // Create/Update Routes
 
@@ -70,6 +72,18 @@ const SendIndexLazyRoute = SendIndexLazyImport.update({
   path: '/send/',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/send/index.lazy').then((d) => d.Route))
+
+const ProfileViewLazyRoute = ProfileViewLazyImport.update({
+  id: '/profile/view',
+  path: '/profile/view',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/profile/view.lazy').then((d) => d.Route))
+
+const ProfileEditLazyRoute = ProfileEditLazyImport.update({
+  id: '/profile/edit',
+  path: '/profile/edit',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/profile/edit.lazy').then((d) => d.Route))
 
 const SendTokenIdRoute = SendTokenIdImport.update({
   id: '/send/$tokenId',
@@ -130,6 +144,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SendTokenIdImport
       parentRoute: typeof rootRoute
     }
+    '/profile/edit': {
+      id: '/profile/edit'
+      path: '/profile/edit'
+      fullPath: '/profile/edit'
+      preLoaderRoute: typeof ProfileEditLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/profile/view': {
+      id: '/profile/view'
+      path: '/profile/view'
+      fullPath: '/profile/view'
+      preLoaderRoute: typeof ProfileViewLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/send/': {
       id: '/send/'
       path: '/send'
@@ -150,6 +178,8 @@ export interface FileRoutesByFullPath {
   '/receive': typeof ReceiveLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/send/$tokenId': typeof SendTokenIdRoute
+  '/profile/edit': typeof ProfileEditLazyRoute
+  '/profile/view': typeof ProfileViewLazyRoute
   '/send': typeof SendIndexLazyRoute
 }
 
@@ -161,6 +191,8 @@ export interface FileRoutesByTo {
   '/receive': typeof ReceiveLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/send/$tokenId': typeof SendTokenIdRoute
+  '/profile/edit': typeof ProfileEditLazyRoute
+  '/profile/view': typeof ProfileViewLazyRoute
   '/send': typeof SendIndexLazyRoute
 }
 
@@ -173,6 +205,8 @@ export interface FileRoutesById {
   '/receive': typeof ReceiveLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/send/$tokenId': typeof SendTokenIdRoute
+  '/profile/edit': typeof ProfileEditLazyRoute
+  '/profile/view': typeof ProfileViewLazyRoute
   '/send/': typeof SendIndexLazyRoute
 }
 
@@ -186,6 +220,8 @@ export interface FileRouteTypes {
     | '/receive'
     | '/transactionHistory'
     | '/send/$tokenId'
+    | '/profile/edit'
+    | '/profile/view'
     | '/send'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -196,6 +232,8 @@ export interface FileRouteTypes {
     | '/receive'
     | '/transactionHistory'
     | '/send/$tokenId'
+    | '/profile/edit'
+    | '/profile/view'
     | '/send'
   id:
     | '__root__'
@@ -206,6 +244,8 @@ export interface FileRouteTypes {
     | '/receive'
     | '/transactionHistory'
     | '/send/$tokenId'
+    | '/profile/edit'
+    | '/profile/view'
     | '/send/'
   fileRoutesById: FileRoutesById
 }
@@ -218,6 +258,8 @@ export interface RootRouteChildren {
   ReceiveLazyRoute: typeof ReceiveLazyRoute
   TransactionHistoryLazyRoute: typeof TransactionHistoryLazyRoute
   SendTokenIdRoute: typeof SendTokenIdRoute
+  ProfileEditLazyRoute: typeof ProfileEditLazyRoute
+  ProfileViewLazyRoute: typeof ProfileViewLazyRoute
   SendIndexLazyRoute: typeof SendIndexLazyRoute
 }
 
@@ -229,6 +271,8 @@ const rootRouteChildren: RootRouteChildren = {
   ReceiveLazyRoute: ReceiveLazyRoute,
   TransactionHistoryLazyRoute: TransactionHistoryLazyRoute,
   SendTokenIdRoute: SendTokenIdRoute,
+  ProfileEditLazyRoute: ProfileEditLazyRoute,
+  ProfileViewLazyRoute: ProfileViewLazyRoute,
   SendIndexLazyRoute: SendIndexLazyRoute,
 }
 
@@ -249,6 +293,8 @@ export const routeTree = rootRoute
         "/receive",
         "/transactionHistory",
         "/send/$tokenId",
+        "/profile/edit",
+        "/profile/view",
         "/send/"
       ]
     },
@@ -272,6 +318,12 @@ export const routeTree = rootRoute
     },
     "/send/$tokenId": {
       "filePath": "send/$tokenId.tsx"
+    },
+    "/profile/edit": {
+      "filePath": "profile/edit.lazy.tsx"
+    },
+    "/profile/view": {
+      "filePath": "profile/view.lazy.tsx"
     },
     "/send/": {
       "filePath": "send/index.lazy.tsx"

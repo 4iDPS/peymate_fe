@@ -15,7 +15,7 @@ export default function Splash() {
       const user = lp.initData?.user;
       if (!user) {
         alert('User not found');
-        return;
+        // return;
       }
 
       navigate({ to: '/initial' });
