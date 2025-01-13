@@ -12,12 +12,6 @@
     "preview": "vite preview",
     "format": "prettier --write \"./*.{ts,tsx,js,jsx,json,css}\""
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pnpm run format",
-      "pre-push": "pnpm run format && pnpm run build"
-    }
-  },
   "dependencies": {
     "@dfinity/agent": "^2.2.0",
     "@dfinity/use-auth-client": "^2.2.0",
