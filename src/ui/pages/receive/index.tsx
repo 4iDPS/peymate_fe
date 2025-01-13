@@ -58,9 +58,13 @@ export default function Receive() {
         Choose asset to receive
       </Typography>
       <Slots>
-        {tokenList.map(t => {
+        {tokenList.map((t, i) => {
           return (
-            <Slots.Slot>
+            <Slots.Slot
+              key={i}
+              className="cursor-pointer"
+              onClick={() => navigate({ to: '/send/$tokenId', params: { tokenId: t.code } })}
+            >
               <Slots.Slot.SlotMarker>
                 <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
                   <img className="object-fit" src={t.image.url} />

@@ -81,7 +81,9 @@ function SendTokenIdConfirm() {
           });
         }}
       >
-        Confirm and send
+        <Typography tag="span" size="semibold">
+          Confirm and send
+        </Typography>
       </Button>
     </div>
   );

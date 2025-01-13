@@ -9,6 +9,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { emailSchema, noSpecialCharactersTextSchema } from '@/utils/schemas/form';
 import { InformationViewField } from '@/ui/widgets/InformationViewField';
 import { useRouter } from '@tanstack/react-router';
+import Typography from '@/ui/components/Typography';
 
 const userProfileSchema = yup.object({
   email: emailSchema.required().default(''),
@@ -72,7 +73,9 @@ export default function UserProfileEdit() {
             </Slots.Slot>
           </Slots>
           <Button onClick={() => router.history.back()} className="mt-auto mb-4" type="submit">
-            Update
+            <Typography tag="span" size="semibold">
+              Update
+            </Typography>
           </Button>
         </form>
       </Form>

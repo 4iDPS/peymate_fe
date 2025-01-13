@@ -23,7 +23,9 @@ export default function SendTokenId() {
           });
         }}
       >
-        Continue
+        <Typography tag="span" size="semibold">
+          Continue
+        </Typography>
       </Button>
     </div>
   );

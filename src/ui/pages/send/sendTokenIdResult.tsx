@@ -81,7 +81,9 @@ function SendTokenIdResult() {
         </Slots.Slot>
       </Slots>
       <Button className="mt-auto" size={'icon'} onClick={() => navigate({ to: '/home' })}>
-        Done
+        <Typography tag="span" size="semibold">
+          Done
+        </Typography>
       </Button>
     </div>
   );

@@ -33,7 +33,9 @@ export default function UserProfileView() {
         </Slots.Slot>
       </Slots>
       <Button onClick={() => navigate({ to: '/profile/edit' })} className="mt-auto mb-4">
-        Edit
+        <Typography tag="span" size="semibold">
+          Edit
+        </Typography>
       </Button>
     </div>
   );

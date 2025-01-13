@@ -25,6 +25,7 @@ const typographyVariants = cva('text-center m-0 p-0 font-roboto', {
   },
   defaultVariants: {
     variant: 'title',
+    size: 'normal',
   },
 });
 
