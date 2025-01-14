@@ -1,14 +1,12 @@
 {
-    "canisters": {
-        "app": {
-            "frontend": {
-                "entrypoint": "index.html"
-            },
-            "source": [
-                "dist"
-            ],
-            "type": "assets"
-        }
-    },
-    "output_env_file": ".env"
+  "canisters": {
+    "app": {
+      "frontend": {
+        "entrypoint": "index.html"
+      },
+      "source": ["dist"],
+      "type": "assets"
+    }
+  },
+  "output_env_file": ".env"
 }
