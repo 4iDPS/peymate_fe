@@ -90,7 +90,7 @@ function TransactionHistory() {
                   variant={'subtitle'}
                   id={`address-${i}`}
                   onClick={() => copyAddress(t.address || '')}
-                  className="flex items-center text-tg-subtitle text-base cursor-pointer absolute bottom-2"
+                  className="flex items-center text-tg-subtitle text-base cursor-pointer"
                 >
                   {t?.address}
                   <CopyAction />
