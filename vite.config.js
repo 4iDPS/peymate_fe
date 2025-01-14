@@ -42,6 +42,7 @@ export default defineConfig(() => {
       environment('all', { prefix: 'DFX_' }),
       environment('all', { prefix: 'TON_' }),
       environment('all', { prefix: 'TG_' }),
+      environment('all', { prefix: 'BE_' }),
     ],
   };
 });

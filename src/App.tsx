@@ -2,6 +2,7 @@
 import useAuth from '@/hooks/useAuth';
 import { routeTree } from './routeTree.gen';
 import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // Create a new router instance
 const router = createRouter({
@@ -27,10 +28,16 @@ declare module '@tanstack/react-router' {
   }
 }
 
+const queryClient = new QueryClient();
+
 // Here we should put all the context for the App
 export default function App() {
   // TODO: might change to a context provider or zustand selector
   const auth = useAuth();
 
-  return <RouterProvider router={router} context={{ isAuthenticated: auth.isAuthenticated }} />;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} context={{ isAuthenticated: auth.isAuthenticated }} />;
+    </QueryClientProvider>
+  );
 }
