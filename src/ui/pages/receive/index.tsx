@@ -63,7 +63,7 @@ export default function Receive() {
             <Slots.Slot
               key={i}
               className="cursor-pointer"
-              onClick={() => navigate({ to: '/send/$tokenId', params: { tokenId: t.code } })}
+              onClick={() => navigate({ to: '/receive/$tokenId', params: { tokenId: t.code } })}
             >
               <Slots.Slot.SlotMarker>
                 <div className="w-12 h-12 rounded-full overflow-hidden mr-4">

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import QrCodeWithLogo from 'qrcode-with-logos';
 import { useLoaderData } from '@tanstack/react-router';
+
+import QrCodeWithLogo from 'qrcode-with-logos';
 
 import { Button } from '@/ui/components/Button';
 import Typography from '@/ui/components/Typography';
@@ -26,7 +27,6 @@ function ReceiveTokenId() {
       canvas: document.getElementById('canvas') as HTMLCanvasElement,
       content: walletAddress,
       width: 250,
-      download: false,
       logo: {
         src: tokenList[token].icon,
       },

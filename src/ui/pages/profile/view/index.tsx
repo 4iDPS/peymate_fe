@@ -18,7 +18,10 @@ export default function UserProfileView() {
       <Slots>
         <Slots.Slot>
           <Slots.Slot.SlotContent>
-            <InformationViewField heading="Internet Identity" description="0123456789" />
+            <InformationViewField
+              heading="Internet Identity"
+              description="asdfasdf234asdf2adfasdfs"
+            />
           </Slots.Slot.SlotContent>
         </Slots.Slot>
         <Slots.Slot>
