@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { createRootRoute, Outlet } from '@tanstack/react-router';
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { Container } from '@/ui/components/Container';
 
 const TanStackRouterDevtools =
@@ -14,7 +14,11 @@ const TanStackRouterDevtools =
         })),
       );
 
-export const Route = createRootRoute({
+interface AppRouteContext {
+  isAuthenticated?: boolean;
+}
+
+export const Route = createRootRouteWithContext<AppRouteContext>()({
   component: () => (
     <>
       <Container>

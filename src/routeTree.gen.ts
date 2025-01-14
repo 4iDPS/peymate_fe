@@ -13,6 +13,7 @@ import { createFileRoute } from '@tanstack/react-router'
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as InitialImport } from './routes/initial'
 import { Route as SendTokenIdImport } from './routes/send/$tokenId'
 import { Route as ReceiveTokenIdImport } from './routes/receive/$tokenId'
 import { Route as SendTokenIdResultImport } from './routes/send_/$tokenId/result'
@@ -21,7 +22,6 @@ import { Route as SendTokenIdConfirmImport } from './routes/send_/$tokenId/confi
 // Create Virtual Routes
 
 const TransactionHistoryLazyImport = createFileRoute('/transactionHistory')()
-const InitialLazyImport = createFileRoute('/initial')()
 const HomeLazyImport = createFileRoute('/home')()
 const AboutLazyImport = createFileRoute('/about')()
 const IndexLazyImport = createFileRoute('/')()
@@ -40,12 +40,6 @@ const TransactionHistoryLazyRoute = TransactionHistoryLazyImport.update({
   import('./routes/transactionHistory.lazy').then((d) => d.Route),
 )
 
-const InitialLazyRoute = InitialLazyImport.update({
-  id: '/initial',
-  path: '/initial',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/initial.lazy').then((d) => d.Route))
-
 const HomeLazyRoute = HomeLazyImport.update({
   id: '/home',
   path: '/home',
@@ -57,6 +51,12 @@ const AboutLazyRoute = AboutLazyImport.update({
   path: '/about',
   getParentRoute: () => rootRoute,
 } as any).lazy(() => import('./routes/about.lazy').then((d) => d.Route))
+
+const InitialRoute = InitialImport.update({
+  id: '/initial',
+  path: '/initial',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const IndexLazyRoute = IndexLazyImport.update({
   id: '/',
@@ -123,6 +123,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexLazyImport
       parentRoute: typeof rootRoute
     }
+    '/initial': {
+      id: '/initial'
+      path: '/initial'
+      fullPath: '/initial'
+      preLoaderRoute: typeof InitialImport
+      parentRoute: typeof rootRoute
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -135,13 +142,6 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeLazyImport
-      parentRoute: typeof rootRoute
-    }
-    '/initial': {
-      id: '/initial'
-      path: '/initial'
-      fullPath: '/initial'
-      preLoaderRoute: typeof InitialLazyImport
       parentRoute: typeof rootRoute
     }
     '/transactionHistory': {
@@ -214,9 +214,9 @@ declare module '@tanstack/react-router' {
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
+  '/initial': typeof InitialRoute
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
-  '/initial': typeof InitialLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/receive/$tokenId': typeof ReceiveTokenIdRoute
   '/send/$tokenId': typeof SendTokenIdRoute
@@ -230,9 +230,9 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
+  '/initial': typeof InitialRoute
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
-  '/initial': typeof InitialLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/receive/$tokenId': typeof ReceiveTokenIdRoute
   '/send/$tokenId': typeof SendTokenIdRoute
@@ -247,9 +247,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexLazyRoute
+  '/initial': typeof InitialRoute
   '/about': typeof AboutLazyRoute
   '/home': typeof HomeLazyRoute
-  '/initial': typeof InitialLazyRoute
   '/transactionHistory': typeof TransactionHistoryLazyRoute
   '/receive/$tokenId': typeof ReceiveTokenIdRoute
   '/send/$tokenId': typeof SendTokenIdRoute
@@ -265,9 +265,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/initial'
     | '/about'
     | '/home'
-    | '/initial'
     | '/transactionHistory'
     | '/receive/$tokenId'
     | '/send/$tokenId'
@@ -280,9 +280,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/initial'
     | '/about'
     | '/home'
-    | '/initial'
     | '/transactionHistory'
     | '/receive/$tokenId'
     | '/send/$tokenId'
@@ -295,9 +295,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/initial'
     | '/about'
     | '/home'
-    | '/initial'
     | '/transactionHistory'
     | '/receive/$tokenId'
     | '/send/$tokenId'
@@ -312,9 +312,9 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
+  InitialRoute: typeof InitialRoute
   AboutLazyRoute: typeof AboutLazyRoute
   HomeLazyRoute: typeof HomeLazyRoute
-  InitialLazyRoute: typeof InitialLazyRoute
   TransactionHistoryLazyRoute: typeof TransactionHistoryLazyRoute
   ReceiveTokenIdRoute: typeof ReceiveTokenIdRoute
   SendTokenIdRoute: typeof SendTokenIdRoute
@@ -328,9 +328,9 @@ export interface RootRouteChildren {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
+  InitialRoute: InitialRoute,
   AboutLazyRoute: AboutLazyRoute,
   HomeLazyRoute: HomeLazyRoute,
-  InitialLazyRoute: InitialLazyRoute,
   TransactionHistoryLazyRoute: TransactionHistoryLazyRoute,
   ReceiveTokenIdRoute: ReceiveTokenIdRoute,
   SendTokenIdRoute: SendTokenIdRoute,
@@ -353,9 +353,9 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/initial",
         "/about",
         "/home",
-        "/initial",
         "/transactionHistory",
         "/receive/$tokenId",
         "/send/$tokenId",
@@ -370,14 +370,14 @@ export const routeTree = rootRoute
     "/": {
       "filePath": "index.lazy.tsx"
     },
+    "/initial": {
+      "filePath": "initial.tsx"
+    },
     "/about": {
       "filePath": "about.lazy.tsx"
     },
     "/home": {
       "filePath": "home.lazy.tsx"
-    },
-    "/initial": {
-      "filePath": "initial.lazy.tsx"
     },
     "/transactionHistory": {
       "filePath": "transactionHistory.lazy.tsx"
