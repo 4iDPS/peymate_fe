@@ -1,18 +1,22 @@
-import { Button } from '@/ui/components/Button';
-import { FormField, FormItem, FormControl, Form } from '@/ui/components/Form';
-import { Input } from '@/ui/components/Input';
-import NumberInput from '@/ui/components/NumberInput';
-import { Slots } from '@/ui/components/Slots';
-import Typography from '@/ui/components/Typography';
-import { InformationViewField } from '@/ui/widgets/InformationViewField';
-import QRScannerButton from '@/ui/widgets/QRScannerButton';
-import { decimalSchema } from '@/utils/schemas/form/decimalSchema';
-import { textSchema } from '@/utils/schemas/form/textSchema';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useLoaderData, useNavigate } from '@tanstack/react-router';
-import Decimal from 'decimal.js';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useLoaderData, useNavigate } from '@tanstack/react-router';
+
 import * as yup from 'yup';
+import Decimal from 'decimal.js';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { decimalSchema } from '@/utils/schemas/form/decimalSchema';
+
+import { Slots } from '@/ui/components/Slots';
+import { Input } from '@/ui/components/Input';
+import { Button } from '@/ui/components/Button';
+import Typography from '@/ui/components/Typography';
+import NumberInput from '@/ui/components/NumberInput';
+import { FormField, FormItem, FormControl, Form } from '@/ui/components/Form';
+
+import QRScannerButton from '@/ui/widgets/QRScannerButton';
+import { textSchema } from '@/utils/schemas/form/textSchema';
+import { InformationViewField } from '@/ui/widgets/InformationViewField';
 
 const userProfileSchema = yup.object({
   walletAddress: textSchema.required().default(''),
@@ -23,6 +27,11 @@ const userProfileSchema = yup.object({
 export default function SendTokenId() {
   const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send/$tokenId' });
+  const [walletAddress, setWalletAddress] = useState<string>('');
+
+  const onQrCapture = (address: string) => {
+    setWalletAddress(address);
+  };
 
   const form = useForm({
     mode: 'onChange',
@@ -52,13 +61,17 @@ export default function SendTokenId() {
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Input placeholder="Recipient address" {...field} />
+                      <Input
+                        placeholder="Recipient address"
+                        {...field}
+                        value={walletAddress}
+                        disabled
+                      />
                     </FormControl>
                   </FormItem>
                 )}
               />
-
-              <QRScannerButton className="p-0 w-[48px]" />
+              <QRScannerButton className="p-0 w-[20px] min-h-[20px]" onCapture={onQrCapture} />
             </Slots.Slot.SlotContent>
           </Slots.Slot>
 

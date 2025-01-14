@@ -1,16 +1,21 @@
-import QRCode from '@/assets/icons/QRCode';
 import { cn } from '@/lib/utils';
+import { qrScanner } from '@telegram-apps/sdk-react';
+
 import { Button, ButtonProps } from '@/ui/components/Button';
-import { openQrScanner } from '@telegram-apps/sdk-react';
+
+import QRCode from '@/assets/icons/QRCode';
 
 const openQRCodeScanner = async () => {
-  if (!openQrScanner.isAvailable()) return;
-
-  const promise = openQrScanner({
+  if (!qrScanner.open.isAvailable()) return;
+  let qrCode = null;
+  await qrScanner.open({
     text: 'Scan wallet QR Code',
+    onCaptured(qr: string) {
+      qrScanner.close();
+      qrCode = qr;
+    },
   });
-
-  return promise;
+  return qrCode;
 };
 
 interface QRScannerButtonProps extends Omit<ButtonProps, 'onClick'> {
@@ -21,7 +26,6 @@ export default function QRScannerButton({ onCapture, className, ...rest }: QRSca
   const handleClick = async () => {
     const res = await openQRCodeScanner();
     if (!res) return;
-
     onCapture?.(res);
   };
 

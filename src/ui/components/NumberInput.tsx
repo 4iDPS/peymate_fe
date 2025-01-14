@@ -32,22 +32,16 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(props => {
   }, [value, decimalsLimit]);
 
   return (
-    <div
-      className={cn(
-        'w-full border border-gray-600 rounded-md [&_input]:text-right',
-        {
-          'hover:border-gray-200': !disabled && !error,
-          'border-error': error,
-        },
-        className,
-      )}
-    >
+    <div className={cn('w-full', className)}>
       <ReactCurrencyInput
         value={_value}
-        className={cn('w-full rounded-md px-3 py-[9px] text-sm text-right focus:outline-primary', {
-          'bg-gray-800 text-gray-500': disabled,
-          'focus:outline-error-dark': error,
-        })}
+        className={cn(
+          {
+            'bg-gray-800 text-gray-500': disabled,
+            'focus:outline-error-dark': error,
+          },
+          'flex justify-center items-center w-full bg-transparent text-tg-title outline-none shadow-none text-base font-normal transition-colors',
+        )}
         onValueChange={(_, __, values) => {
           _setValue(values?.value || '0');
         }}
