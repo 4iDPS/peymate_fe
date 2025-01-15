@@ -61,12 +61,7 @@ export default function SendTokenId() {
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Input
-                        placeholder="Recipient address"
-                        {...field}
-                        value={walletAddress}
-                        disabled
-                      />
+                      <Input placeholder="Recipient address" {...field} value={walletAddress} />
                     </FormControl>
                   </FormItem>
                 )}

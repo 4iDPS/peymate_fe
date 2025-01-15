@@ -44,7 +44,7 @@ function ReceiveTokenId() {
   };
 
   return (
-    <div className="w-full h-fit py-4 overflow-auto h-full">
+    <div className="w-full py-4 overflow-auto h-full">
       <div className="py-10">
         <Typography tag="h1" variant={'title'}>
           Your {tokenList[loaderData.tokenId].name} Address
