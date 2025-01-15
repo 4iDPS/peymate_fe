@@ -1,18 +1,8 @@
-import { useLaunchParams } from '@telegram-apps/sdk-react';
-import { useEffect } from 'react';
+import { COOKIES_KEYS } from '@/lib/cookies';
 import { useCookies } from 'react-cookie';
 
 export default function useAuth() {
-  const [cookies, setCookies] = useCookies(['token', 'isAuthenticated']);
-
-  const lp = useLaunchParams();
-
-  useEffect(() => {
-    if (lp.startParam === 'login_success') {
-      setCookies('token', lp.initData?.user?.id);
-      setCookies('isAuthenticated', true);
-    }
-  }, [lp.startParam]);
+  const [cookies] = useCookies(COOKIES_KEYS);
 
   return {
     isAuthenticated: cookies.isAuthenticated,

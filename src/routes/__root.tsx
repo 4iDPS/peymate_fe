@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { Container } from '@/ui/components/Container';
+import { Toaster } from '@/ui/components/Toaster';
 
 const TanStackRouterDevtools =
   process.env.NODE_ENV === 'production'
@@ -21,6 +22,7 @@ interface AppRouteContext {
 export const Route = createRootRouteWithContext<AppRouteContext>()({
   component: () => (
     <>
+      <Toaster />
       <Container>
         <Outlet />
       </Container>
