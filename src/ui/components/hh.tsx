@@ -6,7 +6,7 @@ import {
   ToastProvider,
   ToastTitle,
   ToastViewport,
-} from '@/ui/components/toast';
+} from '@/ui/components/gg';
 
 export function Toaster() {
   const { toasts } = useToast();
