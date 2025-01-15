@@ -58,7 +58,10 @@ export default function Splash() {
         res => {
           const ok = res.ok;
           if (!ok) {
+            alert(res.message);
+
             navigate({ to: '/initial' });
+
             return;
           }
 
