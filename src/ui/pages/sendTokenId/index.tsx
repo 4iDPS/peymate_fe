@@ -27,17 +27,15 @@ const userProfileSchema = yup.object({
 export default function SendTokenId() {
   const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send/$tokenId' });
-  const [walletAddress, setWalletAddress] = useState<string>('');
-
-  const onQrCapture = (address: string) => {
-    setWalletAddress(address);
-  };
 
   const form = useForm({
     mode: 'onChange',
     resolver: yupResolver(userProfileSchema),
   });
 
+  const onQrCapture = (address: string) => {
+    form.setValue('walletAddress', address);
+  };
   return (
     <Form {...form}>
       <div className="flex flex-col w-full pt-4 pb-8">
@@ -61,7 +59,7 @@ export default function SendTokenId() {
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Input placeholder="Recipient address" {...field} value={walletAddress} />
+                      <Input placeholder="Recipient address" {...field} />
                     </FormControl>
                   </FormItem>
                 )}
