@@ -11,7 +11,7 @@ const getAccountWithoutJWT = async ({
   telegramId,
   principal,
 }: {
-  activationCode: string;
+  activationCode?: string | null;
   telegramId: string;
   principal: string;
 }) => {
@@ -54,25 +54,27 @@ export default function Splash() {
       console.log('activationCode', activationCode);
 
       // call get-account-without-jwt
-      getAccountWithoutJWT({ activationCode, principal, telegramId: telegramId.toString() }).then(
-        res => {
-          const ok = res.ok;
-          if (!ok) {
-            alert(res.message);
+      getAccountWithoutJWT({
+        activationCode: activationCode === 'null' ? null : activationCode,
+        principal,
+        telegramId: telegramId.toString(),
+      }).then(res => {
+        const ok = res.ok;
+        if (!ok) {
+          alert(res.message);
 
-            navigate({ to: '/initial' });
+          navigate({ to: '/initial' });
 
-            return;
-          }
-
-          setCookies('token', res.data.accessToken);
-          setCookies('privateKey', res.data.privateKey);
-          setCookies('isAuthenticated', true);
-
-          navigate({ to: '/home' });
           return;
-        },
-      );
+        }
+
+        setCookies('token', res.data.accessToken);
+        setCookies('privateKey', res.data.privateKey);
+        setCookies('isAuthenticated', true);
+
+        navigate({ to: '/home' });
+        return;
+      });
     } else {
       // CONDITION: if the app is normally launched
 
