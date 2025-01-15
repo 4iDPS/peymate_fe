@@ -9,7 +9,7 @@ function SendTokenIdConfirm() {
   const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send_/$tokenId/confirm' });
   return (
-    <div className="w-full flex flex-col gap-3">
+    <div className="w-full flex flex-col gap-3 overflow-auto py-4">
       <Typography className="pt-10 pb-5 text-center" tag="h1" size="semibold">
         Confirm your transaction
       </Typography>
@@ -69,7 +69,7 @@ function SendTokenIdConfirm() {
         </Slots.Slot>
       </Slots>
       <Button
-        className="mt-auto"
+        className="mt-auto mb-4"
         size={'icon'}
         onClick={() => {
           navigate({

@@ -44,7 +44,7 @@ function ReceiveTokenId() {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full h-fit py-4 overflow-auto h-full">
       <div className="py-10">
         <Typography tag="h1" variant={'title'}>
           Your {tokenList[loaderData.tokenId].name} Address
@@ -78,7 +78,7 @@ function ReceiveTokenId() {
             <Typography tag="p" variant={'title'}>
               7654mn23456lknAks345661
             </Typography>
-            <Button>Copy Address</Button>
+            <Button className="mb-4">Copy Address</Button>
           </div>
         </div>
       </div>

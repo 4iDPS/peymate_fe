@@ -4,16 +4,11 @@ import { mockApi } from '@/api/mock/mockApi';
 
 import Typography from '@/ui/components/Typography';
 import { format } from 'date-fns';
-import TransactionSent, {
-  CardDetails as TransactionSentProps,
-} from '@/ui/widgets/TransactionSentCard';
-import TransactionReceived, {
-  CardDetails as TransactionReceivedProps,
-} from '@/ui/widgets/TransactionReceivedCard';
+import TransactionCard, { CardDetails as TransactionCardProps } from '@/ui/widgets/TransactionCard';
 import CopyAction from '@/assets/icons/CopyAction';
 import { Slots } from '@/ui/components/Slots';
 
-type TransactionListProps = TransactionReceivedProps[] | TransactionSentProps[];
+type TransactionListProps = TransactionCardProps[];
 
 const handleTransactionResponse = (response: any[]) => {
   const transactions: TransactionListProps = response.map(res => {
@@ -87,23 +82,8 @@ function TransactionHistory() {
       </div>
       <Slots className="overflow-scroll">
         {transactions.map((t, i) => {
-          return t.detail.subtitle === 'Received' ? (
-            <TransactionReceived key={i} image={t.image} content={t.content} detail={t.detail}>
-              {isFullView && (
-                <Typography
-                  tag="span"
-                  variant={'subtitle'}
-                  id={`address-${i}`}
-                  onClick={() => copyAddress(t.address || '')}
-                  className="flex items-center gap-2.5 text-tg-subtitle text-base cursor-pointer"
-                >
-                  {t?.address}
-                  <CopyAction />
-                </Typography>
-              )}
-            </TransactionReceived>
-          ) : (
-            <TransactionSent key={i} image={t.image} content={t.content} detail={t.detail}>
+          return (
+            <TransactionCard key={i} image={t.image} content={t.content} detail={t.detail}>
               {isFullView && (
                 <Typography
                   tag="span"
@@ -116,7 +96,7 @@ function TransactionHistory() {
                   <CopyAction />
                 </Typography>
               )}
-            </TransactionSent>
+            </TransactionCard>
           );
         })}
       </Slots>
