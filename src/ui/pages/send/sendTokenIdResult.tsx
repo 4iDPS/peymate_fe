@@ -11,7 +11,7 @@ function SendTokenIdResult() {
   const loaderData = useLoaderData({ from: '/send_/$tokenId/result' });
 
   return (
-    <div className="w-full flex flex-col gap-3">
+    <div className="w-full flex flex-col gap-3 py-4 overflow-auto h-full">
       <div className="flex pt-16 pb-3 flex-col items-center">
         <CheckIcon />
         <Typography className="py-2" tag="h1" size="semibold">
@@ -80,7 +80,7 @@ function SendTokenIdResult() {
           </Slots.Slot.SlotContent>
         </Slots.Slot>
       </Slots>
-      <Button className="mt-auto" size={'icon'} onClick={() => navigate({ to: '/home' })}>
+      <Button className="mt-auto mb-4" size={'icon'} onClick={() => navigate({ to: '/home' })}>
         <Typography tag="span" size="semibold">
           Done
         </Typography>
