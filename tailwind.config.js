@@ -28,6 +28,7 @@ export default {
           button: 'var(--button)',
           'button-text': 'var(--button-text)',
           border: 'rgba(var(--border))',
+          destructive: 'var(--destructive)',
         },
         blue: '#2990FF',
         green: '#32E55E',

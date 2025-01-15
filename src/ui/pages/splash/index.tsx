@@ -43,15 +43,17 @@ export default function Splash() {
     console.log(lp);
 
     const startParam = lp.startParam;
+
+    // CONDITION: if the app is launched from a directLink with a startParam='<activiationCode>_<principal>'
     if (startParam) {
       const [activationCode, principal] = startParam.split('_');
       const telegramId = lp.initData?.user?.id;
 
       if (!telegramId) return;
 
-      // call get-account-without-jwt
       console.log('activationCode', activationCode);
 
+      // call get-account-without-jwt
       getAccountWithoutJWT({ activationCode, principal, telegramId: telegramId.toString() }).then(
         res => {
           const ok = res.ok;
@@ -65,14 +67,20 @@ export default function Splash() {
           setCookies('isAuthenticated', true);
 
           navigate({ to: '/home' });
+          return;
         },
       );
     } else {
+      // CONDITION: if the app is normally launched
+
+      // Check if the user is already previously authenticated
+      // and if so then we go to the home page
       if (cookies.isAuthenticated) {
         navigate({ to: '/home' });
         return;
       }
 
+      // IF NOT then we go to the initial page
       if (lp.startParam === undefined) {
         navigate({ to: '/initial' });
       }

@@ -4,9 +4,20 @@ import { Button } from '@/ui/components/Button';
 import { Slots } from '@/ui/components/Slots';
 import { InformationViewField } from '@/ui/widgets/InformationViewField';
 import Typography from '@/ui/components/Typography';
+import { useCookies } from 'react-cookie';
+import { COOKIES_KEYS } from '@/lib/cookies';
 
 export default function UserProfileView() {
+  const [, , removeCookie] = useCookies(COOKIES_KEYS);
   const navigate = useNavigate();
+
+  const logout = () => {
+    COOKIES_KEYS.forEach(key => {
+      removeCookie(key);
+    });
+
+    navigate({ to: '/initial' });
+  };
 
   return (
     <div className="h-full w-full flex flex-col items-center justify-center py-4">
@@ -32,6 +43,18 @@ export default function UserProfileView() {
         <Slots.Slot>
           <Slots.Slot.SlotContent>
             <InformationViewField heading="User email" description="bruce@peymate.com" />
+          </Slots.Slot.SlotContent>
+        </Slots.Slot>
+        <Slots.Slot>
+          <Slots.Slot.SlotContent className="flex-row justify-end">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="w-auto text-tg-destructive hover:border-tg-destructive"
+              onClick={logout}
+            >
+              Log out
+            </Button>
           </Slots.Slot.SlotContent>
         </Slots.Slot>
       </Slots>
