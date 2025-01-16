@@ -73,7 +73,6 @@ export default function Splash() {
         setCookies(CookieKeys.isAuthenticated, true);
 
         navigate({ to: '/home' });
-        return;
       });
     } else {
       // CONDITION: if the app is normally launched

@@ -1,11 +1,11 @@
 import { Immerable } from '@/utils/models/Immerable';
 
 export class Wallet extends Immerable {
-  pk: string;
+  address: string;
 
   constructor() {
     super();
 
-    this.pk = '';
+    this.address = '';
   }
 }
