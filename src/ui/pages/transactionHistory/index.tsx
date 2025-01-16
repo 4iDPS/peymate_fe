@@ -1,54 +1,60 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { mockApi } from '@/api/mock/mockApi';
 
 import Typography from '@/ui/components/Typography';
-import { format } from 'date-fns';
 import TransactionCard, { CardDetails as TransactionCardProps } from '@/ui/widgets/TransactionCard';
 import CopyAction from '@/assets/icons/CopyAction';
 import { Slots } from '@/ui/components/Slots';
+import { useQuery } from '@tanstack/react-query';
+import { getTransactionHistory } from '@/lib/wallet';
+import { useCookies } from 'react-cookie';
+import { COOKIES_KEYS } from '@/lib/cookies';
 
-type TransactionListProps = TransactionCardProps[];
+// const handleTransactionResponse = (response: any[]) => {
+//   const transactions: TransactionListProps = response.map(res => {
+//     return {
+//       image: {
+//         url: res.avatar,
+//       },
+//       content: {
+//         title: res.name,
+//         subtitle: format(new Date(res.date), 'yyyy/MM/dd hh:mm:ss a'),
+//       },
+//       detail: {
+//         title: res.amount + ' ' + res.token,
+//         subtitle: res.isReceived ? 'Received' : 'Sent',
+//       },
+//       address: res.address,
+//     };
+//   });
 
-const handleTransactionResponse = (response: any[]) => {
-  const transactions: TransactionListProps = response.map(res => {
-    return {
-      image: {
-        url: res.avatar,
-      },
-      content: {
-        title: res.name,
-        subtitle: format(new Date(res.date), 'yyyy/MM/dd hh:mm:ss a'),
-      },
-      detail: {
-        title: res.amount + ' ' + res.token,
-        subtitle: res.isReceived ? 'Received' : 'Sent',
-      },
-      address: res.address,
-    };
-  });
-
-  return transactions;
-};
+//   return transactions;
+// };
 
 function TransactionHistory() {
-  const api = mockApi();
+  // const api = mockApi();
   const navigate = useNavigate();
   const router = useRouterState();
+  const [cookies] = useCookies(COOKIES_KEYS);
   const [isFullView, setIsFullView] = useState<boolean>(false);
-  const [transactions, setTransactions] = useState<TransactionListProps>([]);
+  const [transactions, setTransactions] = useState<TransactionCardProps[]>([]);
 
-  const getTransactions = async () => {
-    try {
-      const transactionResponse = await api.getTransactions();
-      const transactions: TransactionListProps = handleTransactionResponse(
-        transactionResponse?.data,
-      );
-      setTransactions(transactions);
-    } catch (error) {
-      console.log('error', error);
-    }
-  };
+  const { data: getTransactionsData } = useQuery({
+    queryKey: ['wallet.ton.getTransactions', cookies.privateKey],
+    queryFn: () => getTransactionHistory({ privateSecretKey: cookies.privateKey }),
+  });
+
+  // const getTransactions = async () => {
+  //   try {
+  //     const transactionResponse = await api.getTransactions();
+  //     const transactions: TransactionListProps = handleTransactionResponse(
+  //       transactionResponse?.data,
+  //     );
+  //     setTransactions(transactions);
+  //   } catch (error) {
+  //     console.log('error', error);
+  //   }
+  // };
 
   const copyAddress = (value: string) => {
     navigator.clipboard.writeText(value);
@@ -61,8 +67,8 @@ function TransactionHistory() {
   };
 
   useEffect(() => {
-    getTransactions();
-  }, []);
+    console.log({ getTransactionsData });
+  }, [getTransactionsData]);
 
   useEffect(() => {
     setIsFullView(router.location.pathname === '/transactionHistory' ? true : false);
