@@ -1,41 +1,44 @@
 import { useEffect } from 'react';
 import { useLoaderData } from '@tanstack/react-router';
-
 import QrCodeWithLogo from 'qrcode-with-logos';
-
 import { Button } from '@/ui/components/Button';
 import Typography from '@/ui/components/Typography';
+import { useGlobalStore } from '@/store';
+
+const tokenList: any = {
+  TON: {
+    name: 'Toncoin',
+    icon: 'https://pbs.twimg.com/profile_images/1602985148219260928/VC-Mraev_400x400.jpg',
+  },
+  USDC: {
+    name: 'USDC',
+    icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbBMfDxr1PrxlKVnOBktTGlNgXSVYUT0LB7Q&s',
+  },
+  BTC: {
+    name: 'Bitcoin',
+    icon: 'https://thumbs.dreamstime.com/b/white-bitcoin-sign-icon-black-background-crypto-currency-symbol-vector-illustration-102991544.jpg',
+  },
+};
 
 function ReceiveTokenId() {
   const loaderData = useLoaderData({ from: '/receive/$tokenId' });
-  const tokenList: any = {
-    TON: {
-      name: 'Toncoin',
-      icon: 'https://pbs.twimg.com/profile_images/1602985148219260928/VC-Mraev_400x400.jpg',
-    },
-    USDC: {
-      name: 'USDC',
-      icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbBMfDxr1PrxlKVnOBktTGlNgXSVYUT0LB7Q&s',
-    },
-    BTC: {
-      name: 'Bitcoin',
-      icon: 'https://thumbs.dreamstime.com/b/white-bitcoin-sign-icon-black-background-crypto-currency-symbol-vector-illustration-102991544.jpg',
-    },
-  };
-  const generateQr = (token: string, walletAddress: string) => {
-    const qrcode = new QrCodeWithLogo({
-      canvas: document.getElementById('canvas') as HTMLCanvasElement,
-      content: walletAddress,
-      width: 250,
-      logo: {
-        src: tokenList[token].icon,
-      },
-    });
-    qrcode.getCanvas();
-  };
+  const walletAddress = useGlobalStore(state => state.wallet.address);
+
   useEffect(() => {
-    generateQr(loaderData.tokenId, '7654mn23456lknAks345661');
-  }, [loaderData]);
+    const generateQr = () => {
+      const qrcode = new QrCodeWithLogo({
+        canvas: document.getElementById('canvas') as HTMLCanvasElement,
+        content: walletAddress,
+        width: 250,
+        // logo: {
+        //   src: tokenList[token].icon,
+        // },
+      });
+      qrcode.getCanvas();
+    };
+
+    generateQr();
+  }, [walletAddress]);
 
   const copyAddress = (value: string) => {
     navigator.clipboard.writeText(value);
@@ -69,15 +72,16 @@ function ReceiveTokenId() {
             </Typography>
           </div>
           <div
-            onClick={() => copyAddress('7654mn23456lknAks345661')}
+            onClick={() => copyAddress(walletAddress)}
             className="bg-tg-background p-5 rounded-2xl"
           >
             <Typography tag="p" variant={'subtitle'}>
               Your {loaderData.tokenId} address.
             </Typography>
-            <Typography tag="p" variant={'title'}>
-              7654mn23456lknAks345661
+            <Typography tag="p" variant={'title'} className="mb-4">
+              {walletAddress}
             </Typography>
+
             <Button className="mb-4">Copy Address</Button>
           </div>
         </div>
