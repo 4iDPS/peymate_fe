@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 // grab CANISTER_ID coming from the generated .env file
-import { mockApi } from '@/api/mock/mockApi';
 
 import { Button } from '@/ui/components/Button';
 import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
@@ -10,49 +9,61 @@ import TransactionHistory from '@/ui/pages/transactionHistory';
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
 import Typography from '@/ui/components/Typography';
+import { getBalance } from '@/lib/wallet';
+import { useCookies } from 'react-cookie';
+import { useQuery } from '@tanstack/react-query';
+import { COOKIES_KEYS } from '@/lib/cookies';
+import Decimal from 'decimal.js';
 
-const handleTokenResponse = (response: any[]) => {
-  const transactions = response.map(res => {
-    return {
-      image: {
-        url: res.icon,
-        className: 'size-12',
-      },
-      content: {
-        title: res.tokenName,
-        subtitle: res.tokenCode,
-      },
-      detail: {
-        title: res.balance + ' ' + res.tokenCode,
-        subtitle: '$ ' + res.balanceInUSD,
-      },
-    };
-  });
+// const handleTokenResponse = (response: any[]) => {
+//   const transactions = response.map(res => {
+//     return {
+//       image: {
+//         url: res.icon,
+//         className: 'size-12',
+//       },
+//       content: {
+//         title: res.tokenName,
+//         subtitle: res.tokenCode,
+//       },
+//       detail: {
+//         title: res.balance + ' ' + res.tokenCode,
+//         subtitle: '$ ' + res.balanceInUSD,
+//       },
+//     };
+//   });
 
-  return transactions;
-};
+//   return transactions;
+// };
 
 function Home() {
   const navigate = useNavigate();
-  const api = mockApi();
+  // const api = mockApi();
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
-  const balancePlaceHolder = 500400;
-  const getTokenList = async () => {
-    try {
-      const tokenResponse = await api.getTokenList();
-      const tokenList: CardDetails[] = handleTokenResponse(tokenResponse?.data);
-      setTokenList(tokenList);
-    } catch (error) {
-      console.log('error', error);
-    }
-  };
+  const [cookies] = useCookies(COOKIES_KEYS);
+
+  const { data: getBalanceData } = useQuery({
+    queryKey: ['wallet.ton.ballance', cookies.privateKey],
+    queryFn: () => getBalance({ privateSecretKey: cookies.privateKey }),
+  });
+
+  // const getTokenList = async () => {
+  //   try {
+  //     const tokenResponse = await api.getTokenList();
+  //     const tokenList: CardDetails[] = handleTokenResponse(tokenResponse?.data);
+  //     setTokenList(tokenList);
+  //   } catch (error) {
+  //     console.log('error', error);
+  //   }
+  // };
+
   const handleTransactionClick = (path: string) => {
     navigate({ to: path });
   };
 
-  useEffect(() => {
-    getTokenList();
-  }, []);
+  // useEffect(() => {
+  //   getTokenList();
+  // }, []);
 
   return (
     <main className="w-full">
@@ -74,7 +85,7 @@ function Home() {
               $
             </Typography>
             <Typography tag="span" className="text-4xl text text-tg-title">
-              {balancePlaceHolder}
+              {getBalanceData ? new Decimal(getBalanceData).toFixed(2) : ''}
             </Typography>
           </div>
         </div>

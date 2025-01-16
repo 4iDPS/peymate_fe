@@ -4,7 +4,7 @@ import { useLaunchParams } from '@telegram-apps/sdk-react';
 import { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
 import axios from 'axios';
-import { COOKIES_KEYS } from '@/lib/cookies';
+import { CookieKeys, COOKIES_KEYS } from '@/lib/cookies';
 
 const getAccountWithoutJWT = async ({
   activationCode,
@@ -68,9 +68,9 @@ export default function Splash() {
           return;
         }
 
-        setCookies('token', res.data.accessToken);
-        setCookies('privateKey', res.data.privateKey);
-        setCookies('isAuthenticated', true);
+        setCookies(CookieKeys.token, res.data.accessToken);
+        setCookies(CookieKeys.privateKey, res.data.privateKey);
+        setCookies(CookieKeys.isAuthenticated, true);
 
         navigate({ to: '/home' });
         return;
