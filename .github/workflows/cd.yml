@@ -21,7 +21,9 @@ jobs:
           mkdir -p ~/.config/dfx/identity/default
           echo "$IDENTITY_PEM" > ~/.config/dfx/identity/default/identity.pem
       - name: Check idntity
-        run: cat "~/.config/dfx/identity/default/identity.pem"
+        run: |
+          ls -la ~/.config/dfx/identity/default/
+          cat "~/.config/dfx/identity/default/identity.pem"
 
       - name: Set up Node.js
         uses: actions/setup-node@v2
