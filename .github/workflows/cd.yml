@@ -34,7 +34,7 @@ jobs:
       #   - name: Build project
       #     run: npm run build
       - name: dfx build
-        run: cat "$GITHUB_WORKSPACE/canister_ids.json"
+        run: dfx build
 
     #   - name: Get URL
     #     id: get-url
