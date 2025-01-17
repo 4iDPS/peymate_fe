@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useLoaderData, useNavigate } from '@tanstack/react-router';
 
@@ -12,30 +11,59 @@ import { Input } from '@/ui/components/Input';
 import { Button } from '@/ui/components/Button';
 import Typography from '@/ui/components/Typography';
 import NumberInput from '@/ui/components/NumberInput';
-import { FormField, FormItem, FormControl, Form } from '@/ui/components/Form';
+import { FormField, FormItem, FormControl, Form, FormMessage } from '@/ui/components/Form';
 
 import QRScannerButton from '@/ui/widgets/QRScannerButton';
 import { textSchema } from '@/utils/schemas/form/textSchema';
 import { InformationViewField } from '@/ui/widgets/InformationViewField';
+import { useQuery } from '@tanstack/react-query';
+import { useCookies } from 'react-cookie';
+import { COOKIES_KEYS } from '@/lib/cookies';
+import { getBalance } from '@/lib/wallet';
 
-const userProfileSchema = yup.object({
-  walletAddress: textSchema.required().default(''),
-  amount: decimalSchema.required().default(() => new Decimal(0)),
+const sendTokenSchema = yup.object({
+  walletAddress: textSchema.required('Required input').default(''),
+  amount: decimalSchema
+    .required()
+    .default(() => new Decimal(0))
+    .test('is-not-zero', 'Amount cannot be 0', val => {
+      if (val.eq(0)) {
+        return false;
+      }
+
+      return true;
+    }),
   memo: textSchema.default(''),
 });
 
 export default function SendTokenId() {
   const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send/$tokenId' });
+  const [cookies] = useCookies(COOKIES_KEYS);
+
+  const { data: getBalanceData } = useQuery({
+    queryKey: ['wallet.ton.ballance', cookies.privateKey],
+    queryFn: () => getBalance({ privateSecretKey: cookies.privateKey }),
+  });
 
   const form = useForm({
     mode: 'onChange',
-    resolver: yupResolver(userProfileSchema),
+    resolver: yupResolver(sendTokenSchema),
   });
 
   const onQrCapture = (address: string) => {
     form.setValue('walletAddress', address);
   };
+
+  const handleSubmit = form.handleSubmit(data => {
+    navigate({
+      to: '/send/$tokenId/confirm',
+      params: {
+        tokenId: loaderData.tokenId,
+      },
+    });
+  });
+
   return (
     <Form {...form}>
       <div className="flex flex-col w-full pt-4 pb-8">
@@ -44,7 +72,11 @@ export default function SendTokenId() {
             <Slots.Slot.SlotContent>
               <InformationViewField
                 heading="Current Balance"
-                description={'10 ' + loaderData.tokenId}
+                description={
+                  (getBalanceData ? new Decimal(getBalanceData).toFixed(2) : '0.00') +
+                  ' ' +
+                  loaderData.tokenId
+                }
               />
             </Slots.Slot.SlotContent>
           </Slots.Slot>
@@ -61,6 +93,7 @@ export default function SendTokenId() {
                     <FormControl>
                       <Input placeholder="Recipient address" {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -80,11 +113,21 @@ export default function SendTokenId() {
                         placeholder="Send amount"
                         value={field.value}
                         onBlur={value => {
+                          const currentBalance = getBalanceData
+                            ? new Decimal(getBalanceData)
+                            : new Decimal(0);
+
+                          if (value.greaterThan(currentBalance)) {
+                            field.onChange(currentBalance);
+                            return;
+                          }
+
                           field.onChange(value);
                         }}
                         className="text-left"
                       />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -110,17 +153,7 @@ export default function SendTokenId() {
           </Slots.Slot>
         </Slots>
 
-        <Button
-          size={'icon'}
-          onClick={() => {
-            navigate({
-              to: '/send/$tokenId/confirm',
-              params: {
-                tokenId: loaderData.tokenId,
-              },
-            });
-          }}
-        >
+        <Button size={'icon'} onClick={handleSubmit}>
           Continue
         </Button>
       </div>

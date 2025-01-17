@@ -146,10 +146,7 @@ const FormMessage = React.forwardRef<
     <p
       ref={ref}
       id={formMessageId}
-      className={cn(
-        'text-[0.8rem] font-medium text-[var(--tg-theme-destructive-text-color)]',
-        className,
-      )}
+      className={cn('text-[0.8rem] font-medium text-tg-destructive', className)}
       {...props}
     >
       {body}
