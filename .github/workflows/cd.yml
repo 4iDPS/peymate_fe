@@ -34,7 +34,9 @@ jobs:
       #   - name: Build project
       #     run: npm run build
       - name: dfx build
-        run: dfx build
+        run: |
+          dfx canister create app
+          dfx build
 
     #   - name: Get URL
     #     id: get-url
