@@ -8,6 +8,7 @@ jobs:
   deploy-ic:
     name: 'Deploy to IC'
     runs-on: ubuntu-latest
+    environment: ICP_MAINET
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -16,7 +17,10 @@ jobs:
       - name: Confirm successful installation
         run: dfx --version
       - name: dump idntity
-        run: dfx identity get-principal
+        run: |
+          mkdir -p ~/.config/dfx/identity/default
+          echo "$IDENTITY_PEM" > ~/.config/dfx/identity/default/identity.pem
+          echo "IDENTITY_PEM"
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
@@ -27,3 +31,9 @@ jobs:
         run: npm run build
       - name: dfx build
         run: cat "$GITHUB_WORKSPACE/canister_ids.json"
+
+      - name: Get URL
+        id: get-url
+        run: |
+          URL="https://$(cat "$GITHUB_WORKSPACE/canister_ids.json" | jq -r '.portal.ic').raw.ic0.app"
+          echo "::set-output name=url::\"$URL\""
