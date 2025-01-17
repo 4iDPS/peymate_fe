@@ -20,7 +20,8 @@ jobs:
         run: |
           mkdir -p ~/.config/dfx/identity/default
           echo "$IDENTITY_PEM" > ~/.config/dfx/identity/default/identity.pem
-          echo "::set-output name={IDENTITY_PEM}::{$IDENTITY_PEM}"
+      - name: dump idntity
+        run: echo ~/.config/dfx/identity/default/identity.pem
 
       - name: Set up Node.js
         uses: actions/setup-node@v2
