@@ -19,25 +19,25 @@ jobs:
       - name: dump idntity
         run: |
           mkdir -p ~/.config/dfx/identity/default
-          echo "$IDENTITY_PEM" > ~/.config/dfx/identity/default/identity.pem
+          echo $IDENTITY_PEM > ~/.config/dfx/identity/default/identity.pem
       - name: Check idntity
         run: |
           ls -la ~/.config/dfx/identity/default/
           cat ~/.config/dfx/identity/default/identity.pem
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: '23'
-      - name: Install dependencies
-        run: npm install
-      - name: Build project
-        run: npm run build
+      #   - name: Set up Node.js
+      #     uses: actions/setup-node@v2
+      #     with:
+      #       node-version: '23'
+      #   - name: Install dependencies
+      #     run: npm install
+      #   - name: Build project
+      #     run: npm run build
       - name: dfx build
         run: cat "$GITHUB_WORKSPACE/canister_ids.json"
 
-      - name: Get URL
-        id: get-url
-        run: |
-          URL="https://$(cat "$GITHUB_WORKSPACE/canister_ids.json" | jq -r '.portal.ic').raw.ic0.app"
-          echo "::set-output name=url::\"$URL\""
+    #   - name: Get URL
+    #     id: get-url
+    #     run: |
+    #       URL="https://$(cat "$GITHUB_WORKSPACE/canister_ids.json" | jq -r '.portal.ic').raw.ic0.app"
+    #       echo "::set-output name=url::\"$URL\""
