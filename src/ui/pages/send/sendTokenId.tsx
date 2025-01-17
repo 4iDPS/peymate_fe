@@ -36,7 +36,9 @@ const sendTokenSchema = yup.object({
   memo: textSchema.default(''),
 });
 
-export default function SendTokenId() {
+export type SendTokenFormValues = yup.InferType<typeof sendTokenSchema>;
+
+export default function SendTokenId({ renderProps }: { renderProps: JSX.Element }) {
   const navigate = useNavigate();
   const loaderData = useLoaderData({ from: '/send/$tokenId' });
   const [cookies] = useCookies(COOKIES_KEYS);
@@ -46,8 +48,9 @@ export default function SendTokenId() {
     queryFn: () => getBalance({ privateSecretKey: cookies.privateKey }),
   });
 
-  const form = useForm({
+  const form = useForm<SendTokenFormValues>({
     mode: 'onChange',
+    defaultValues: sendTokenSchema.getDefault(),
     resolver: yupResolver(sendTokenSchema),
   });
 
@@ -55,7 +58,9 @@ export default function SendTokenId() {
     form.setValue('walletAddress', address);
   };
 
-  const handleSubmit = form.handleSubmit(data => {
+  // trigger form.handleSubmit() to do form validation
+  const handleSubmit = form.handleSubmit(() => {
+    // this will open the confirmation page
     navigate({
       to: '/send/$tokenId/confirm',
       params: {
@@ -157,6 +162,8 @@ export default function SendTokenId() {
           Continue
         </Button>
       </div>
+
+      {renderProps}
     </Form>
   );
 }
