@@ -23,7 +23,7 @@ jobs:
       - name: Check idntity
         run: |
           ls -la ~/.config/dfx/identity/default/
-          cat "~/.config/dfx/identity/default/identity.pem"
+          cat ~/.config/dfx/identity/default/identity.pem
 
       - name: Set up Node.js
         uses: actions/setup-node@v2
