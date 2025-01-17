@@ -99,7 +99,7 @@ function TransactionHistory() {
                   onClick={() => copyAddress(t.hash || '')}
                   className="w-3/6 flex items-center justify-between text-tg-subtitle text-base cursor-pointer"
                 >
-                  <span className="w-11/12 text-ellipsis truncate overflow-hidden">{t?.hash}</span>
+                  <span className="w-11/12 text-ellipsis overflow-hidden">{t?.hash}</span>
                   <CopyAction />
                 </Typography>
               )}
