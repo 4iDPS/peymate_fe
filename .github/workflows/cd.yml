@@ -9,8 +9,12 @@ jobs:
     name: 'Deploy to IC'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v2
+      - name: Install dfx
+        uses: dfinity/setup-dfx@main
+      - name: Confirm successful installation
+        run: dfx --version
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
