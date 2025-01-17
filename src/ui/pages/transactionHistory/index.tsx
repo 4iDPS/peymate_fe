@@ -1,38 +1,42 @@
 import { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 
-import Typography from '@/ui/components/Typography';
-import TransactionCard, { CardDetails as TransactionCardProps } from '@/ui/widgets/TransactionCard';
-import CopyAction from '@/assets/icons/CopyAction';
-import { Slots } from '@/ui/components/Slots';
-import { useQuery } from '@tanstack/react-query';
-import { getTransactionHistory } from '@/lib/wallet';
-import { useCookies } from 'react-cookie';
+import moment from 'moment';
+
 import { COOKIES_KEYS } from '@/lib/cookies';
+import { formatBigIntToDecimal, getTransactionHistory } from '@/lib/wallet';
 
-// const handleTransactionResponse = (response: any[]) => {
-//   const transactions: TransactionListProps = response.map(res => {
-//     return {
-//       image: {
-//         url: res.avatar,
-//       },
-//       content: {
-//         title: res.name,
-//         subtitle: format(new Date(res.date), 'yyyy/MM/dd hh:mm:ss a'),
-//       },
-//       detail: {
-//         title: res.amount + ' ' + res.token,
-//         subtitle: res.isReceived ? 'Received' : 'Sent',
-//       },
-//       address: res.address,
-//     };
-//   });
+import { Slots } from '@/ui/components/Slots';
+import Typography from '@/ui/components/Typography';
+import TransactionCard, { TransactionCardProps } from '@/ui/widgets/TransactionCard';
 
-//   return transactions;
-// };
+import CopyAction from '@/assets/icons/CopyAction';
+
+const handleTransactionResponse = (response: any[], user_wallet: string) => {
+  let transactions: any[] = [];
+  if (response?.length > 0) {
+    transactions = response.map(res => {
+      const isReceived = res.in_msg.destination === user_wallet;
+      return {
+        content: {
+          subtitle: moment(new Date(res.utime * 1000)).format('yyyy/MM/DD hh:mm:ss A'),
+        },
+        detail: {
+          title: formatBigIntToDecimal(BigInt(res.in_msg.value), 9),
+          subtitle: isReceived ? 'Received' : 'Sent',
+        },
+        hash: res.in_msg.body_hash,
+        isReceived: isReceived,
+      };
+    });
+  }
+
+  return transactions;
+};
 
 function TransactionHistory() {
-  // const api = mockApi();
   const navigate = useNavigate();
   const router = useRouterState();
   const [cookies] = useCookies(COOKIES_KEYS);
@@ -43,18 +47,6 @@ function TransactionHistory() {
     queryKey: ['wallet.ton.getTransactions', cookies.privateKey],
     queryFn: () => getTransactionHistory({ privateSecretKey: cookies.privateKey }),
   });
-
-  // const getTransactions = async () => {
-  //   try {
-  //     const transactionResponse = await api.getTransactions();
-  //     const transactions: TransactionListProps = handleTransactionResponse(
-  //       transactionResponse?.data,
-  //     );
-  //     setTransactions(transactions);
-  //   } catch (error) {
-  //     console.log('error', error);
-  //   }
-  // };
 
   const copyAddress = (value: string) => {
     navigator.clipboard.writeText(value);
@@ -67,7 +59,11 @@ function TransactionHistory() {
   };
 
   useEffect(() => {
-    console.log({ getTransactionsData });
+    const transactions = handleTransactionResponse(
+      getTransactionsData?.result,
+      getTransactionsData?.user_wallet,
+    );
+    setTransactions(transactions);
   }, [getTransactionsData]);
 
   useEffect(() => {
@@ -89,16 +85,21 @@ function TransactionHistory() {
       <Slots className="overflow-scroll">
         {transactions.map((t, i) => {
           return (
-            <TransactionCard key={i} image={t.image} content={t.content} detail={t.detail}>
+            <TransactionCard
+              key={i}
+              content={t.content}
+              detail={t.detail}
+              isReceived={t.isReceived}
+            >
               {isFullView && (
                 <Typography
                   tag="span"
                   variant={'subtitle'}
                   id={`address-${i}`}
-                  onClick={() => copyAddress(t.address || '')}
-                  className="flex items-center text-tg-subtitle text-base cursor-pointer"
+                  onClick={() => copyAddress(t.hash || '')}
+                  className="w-3/6 flex items-center justify-between text-tg-subtitle text-base cursor-pointer"
                 >
-                  {t?.address}
+                  <span className="w-11/12 text-ellipsis truncate overflow-hidden">{t?.hash}</span>
                   <CopyAction />
                 </Typography>
               )}

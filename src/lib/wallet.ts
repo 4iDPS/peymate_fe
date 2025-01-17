@@ -103,7 +103,7 @@ export const getTransactionHistory = async ({
     },
   });
 
-  return res.data;
+  return { ...res.data, user_wallet: address };
 };
 
 /** MIGHT BE USE LATER DO NOT DELETE. TEST LATER AFTER CNY */
