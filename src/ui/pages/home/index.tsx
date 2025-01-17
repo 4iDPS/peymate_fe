@@ -1,69 +1,41 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-// grab CANISTER_ID coming from the generated .env file
-
 import { Button } from '@/ui/components/Button';
 import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
 import TransactionHistory from '@/ui/pages/transactionHistory';
-
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
 import Typography from '@/ui/components/Typography';
 import { getBalance } from '@/lib/wallet';
+import { api } from '@/api';
+import { jwtDecode } from 'jwt-decode';
+import { Token } from '@/lib/token';
 import { useCookies } from 'react-cookie';
 import { useQuery } from '@tanstack/react-query';
 import { COOKIES_KEYS } from '@/lib/cookies';
 import Decimal from 'decimal.js';
 
-// const handleTokenResponse = (response: any[]) => {
-//   const transactions = response.map(res => {
-//     return {
-//       image: {
-//         url: res.icon,
-//         className: 'size-12',
-//       },
-//       content: {
-//         title: res.tokenName,
-//         subtitle: res.tokenCode,
-//       },
-//       detail: {
-//         title: res.balance + ' ' + res.tokenCode,
-//         subtitle: '$ ' + res.balanceInUSD,
-//       },
-//     };
-//   });
-
-//   return transactions;
-// };
-
 function Home() {
   const navigate = useNavigate();
-  // const api = mockApi();
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
   const [cookies] = useCookies(COOKIES_KEYS);
+  const jwt = jwtDecode<Token>(cookies.token);
+  console.log('jwt: ', jwt);
 
   const { data: getBalanceData } = useQuery({
     queryKey: ['wallet.ton.ballance', cookies.privateKey],
     queryFn: () => getBalance({ privateSecretKey: cookies.privateKey }),
   });
 
-  // const getTokenList = async () => {
-  //   try {
-  //     const tokenResponse = await api.getTokenList();
-  //     const tokenList: CardDetails[] = handleTokenResponse(tokenResponse?.data);
-  //     setTokenList(tokenList);
-  //   } catch (error) {
-  //     console.log('error', error);
-  //   }
-  // };
+  const { data: userData } = useQuery({
+    queryKey: ['user'],
+    queryFn: () =>
+      api.user.collection.getUser({ telegramId: jwt.telegramId, principal: jwt.principal }),
+  });
 
   const handleTransactionClick = (path: string) => {
     navigate({ to: path });
   };
-
-  // useEffect(() => {
-  //   getTokenList();
-  // }, []);
 
   return (
     <main className="w-full">
