@@ -12,7 +12,7 @@ const Page = () => {
       <SendTokenId
         renderProps={
           match ? (
-            <div className="absolute inset-0 p-4 overflow-scroll bg-tg-secondary-background">
+            <div className="absolute inset-0 p-4 overflow-scroll bg-tg-secondary-background rounded-t-md motion-translate-x-in-[-2%] motion-translate-y-in-[125%] motion-duration-[0.63s]/translate motion-delay-[0.12s]/translate motion-translatey-out-100">
               <Outlet />
             </div>
           ) : (
