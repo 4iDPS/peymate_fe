@@ -20,6 +20,8 @@ jobs:
         run: |
           mkdir -p ~/.config/dfx/identity/default
           echo $IDENTITY_PEM > ~/.config/dfx/identity/default/identity.pem
+        env:
+          IDENTITY_PEM: ${{ secrets.IDENTITY_PEM }}
       - name: Check idntity
         run: |
           ls -la ~/.config/dfx/identity/default/
