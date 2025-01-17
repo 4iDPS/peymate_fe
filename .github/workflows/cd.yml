@@ -15,6 +15,8 @@ jobs:
         uses: dfinity/setup-dfx@main
       - name: Confirm successful installation
         run: dfx --version
+      - name: dump idntity
+        run: dfx identity get-principal
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
@@ -24,4 +26,4 @@ jobs:
       - name: Build project
         run: npm run build
       - name: dfx build
-        run: dfx build
+        run: cat "$GITHUB_WORKSPACE/canister_ids.json"
