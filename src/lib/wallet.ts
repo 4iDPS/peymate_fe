@@ -1,10 +1,13 @@
 import { keyPairFromSecretKey } from '@ton/crypto';
+import { SendMode } from '@ton/ton';
 import axios from 'axios';
 import { Buffer } from 'buffer';
 window.Buffer = Buffer;
 
 const tonEndpoint = process.env.TON_TESTNET ?? '';
 const tonApiEndpoint = process.env.TON_API_TESTNET ?? '';
+
+export const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const getWalletFromPrivateKey = async (privateSecretKey: string) => {
   const WalletContractV4 = (await import('@ton/ton')).WalletContractV4;
@@ -19,15 +22,22 @@ export const getWalletFromPrivateKey = async (privateSecretKey: string) => {
   return wallet;
 };
 
+export interface SendTonOptions {
+  privateSecretKey: string;
+  toAddress: string;
+  amount: string;
+  body?: string;
+}
+
 export const sendTON = async ({
   privateSecretKey,
   toAddress,
   amount,
-}: {
-  privateSecretKey: string;
-  toAddress: string;
-  amount: string;
-}) => {
+  body = '',
+}: SendTonOptions) => {
+  const TonWeb = (await import('tonweb')).default;
+  if (!TonWeb.Address.isValid(toAddress)) throw new Error('Invalid wallet address');
+
   const ton = await import('@ton/ton');
   const wallet = await getWalletFromPrivateKey(privateSecretKey);
 
@@ -36,24 +46,71 @@ export const sendTON = async ({
     endpoint: tonEndpoint,
   });
 
-  const contract = client.open(wallet);
+  const walletContract = client.open(wallet);
+
+  // TODO: check wallet balance before continuing
 
   const privateKey = Buffer.from(privateSecretKey, 'hex');
   const keyPair = keyPairFromSecretKey(privateKey);
 
   // Create a transfer
-  const seqno: number = await contract.getSeqno();
-  await contract.createTransfer({
+  const seqno: number = await walletContract.getSeqno();
+  const transfer = await walletContract.createTransfer({
     seqno,
     secretKey: keyPair.secretKey,
+    sendMode: SendMode.IGNORE_ERRORS | SendMode.PAY_GAS_SEPARATELY,
     messages: [
       ton.internal({
         value: amount,
         to: toAddress,
-        body: 'send ton',
+        bounce: false,
+        body,
       }),
     ],
   });
+
+  await new Promise(resolve => setTimeout(resolve, 1500));
+  const estimatedFee = await client.estimateExternalMessageFee(wallet.address, {
+    body: transfer,
+    initCode: null,
+    initData: null,
+    ignoreSignature: true,
+  });
+
+  const totalFees =
+    estimatedFee.source_fees.fwd_fee +
+    estimatedFee.source_fees.storage_fee +
+    estimatedFee.source_fees.in_fwd_fee +
+    estimatedFee.source_fees.gas_fee;
+
+  await sleep(1500);
+  await walletContract.send(transfer);
+
+  let currentSeqno = seqno;
+  while (currentSeqno == seqno) {
+    console.log('waiting for transaction to confirm...');
+    await sleep(1500);
+    currentSeqno = await walletContract.getSeqno();
+  }
+  console.log('transaction confirmed!');
+
+  await sleep(1500);
+  const [tx] = await client.getTransactions(wallet.address, {
+    limit: 1,
+  });
+
+  const txHash = tx.hash().toString('base64');
+
+  console.log({ txHash });
+
+  return {
+    txHash,
+    seqno,
+    amount,
+    toAddress,
+    body,
+    fees: formatBigIntToDecimal(BigInt(totalFees), 9),
+  };
 };
 
 export const getBalance = async ({ privateSecretKey }: { privateSecretKey: string }) => {
