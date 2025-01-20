@@ -1,5 +1,4 @@
 import { keyPairFromSecretKey } from '@ton/crypto';
-import { SendMode } from '@ton/ton';
 import axios from 'axios';
 import { Buffer } from 'buffer';
 window.Buffer = Buffer;
@@ -35,8 +34,8 @@ export const sendTON = async ({
   amount,
   body = '',
 }: SendTonOptions) => {
-  const TonWeb = (await import('tonweb')).default;
-  if (!TonWeb.Address.isValid(toAddress)) throw new Error('Invalid wallet address');
+  const TonWeb = await import('tonweb');
+  if (!TonWeb.default.Address.isValid(toAddress)) throw new Error('Invalid wallet address');
 
   const ton = await import('@ton/ton');
   const wallet = await getWalletFromPrivateKey(privateSecretKey);
@@ -58,7 +57,7 @@ export const sendTON = async ({
   const transfer = await walletContract.createTransfer({
     seqno,
     secretKey: keyPair.secretKey,
-    sendMode: SendMode.IGNORE_ERRORS | SendMode.PAY_GAS_SEPARATELY,
+    sendMode: ton.SendMode.IGNORE_ERRORS | ton.SendMode.PAY_GAS_SEPARATELY,
     messages: [
       ton.internal({
         value: amount,
@@ -97,8 +96,8 @@ export const sendTON = async ({
 };
 
 export const estimateFee = async ({ privateSecretKey, toAddress, amount }: SendTonOptions) => {
-  const TonWeb = (await import('tonweb')).default;
-  if (!TonWeb.Address.isValid(toAddress)) throw new Error('Invalid wallet address');
+  const TonWeb = await import('tonweb');
+  if (!TonWeb.default.Address.isValid(toAddress)) throw new Error('Invalid wallet address');
 
   const ton = await import('@ton/ton');
   const wallet = await getWalletFromPrivateKey(privateSecretKey);
@@ -120,7 +119,7 @@ export const estimateFee = async ({ privateSecretKey, toAddress, amount }: SendT
   const transfer = await walletContract.createTransfer({
     seqno,
     secretKey: keyPair.secretKey,
-    sendMode: SendMode.IGNORE_ERRORS | SendMode.PAY_GAS_SEPARATELY,
+    sendMode: ton.SendMode.IGNORE_ERRORS | ton.SendMode.PAY_GAS_SEPARATELY,
     messages: [
       ton.internal({
         value: amount,
