@@ -11,7 +11,7 @@ export default function Receive() {
 
   return (
     <div className="w-full">
-      <Typography tag="p" variant={'title'} className="text-left p-3">
+      <Typography tag="p" variant="title" className="text-left p-3">
         Choose asset to receive
       </Typography>
       <Slots>
@@ -26,7 +26,7 @@ export default function Receive() {
           </Slots.Slot.SlotMarker>
           <Slots.Slot.SlotContent className="flex justify-between card-main-content items-center">
             <div className="content">
-              <Typography tag="p" variant={'title'} className="text-left">
+              <Typography tag="p" variant="title" className="text-left">
                 Toncoin
               </Typography>
             </div>
