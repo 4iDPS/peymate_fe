@@ -40,7 +40,7 @@ function TransactionHistory() {
   const [cookies] = useCookies(COOKIES_KEYS);
   const [isFullView, setIsFullView] = useState<boolean>(false);
 
-  const { data: getTransactionsData } = useQuery({
+  const { data: getTransactionsData, isSuccess } = useQuery({
     queryKey: ['wallet.ton.getTransactions', cookies.privateKey],
     retry: true,
     queryFn: async () => {
@@ -76,7 +76,7 @@ function TransactionHistory() {
           </Typography>
         )}
       </div>
-      {getTransactionsData && getTransactionsData.length > 0 && (
+      {isSuccess && (
         <>
           <Slots className="overflow-scroll">
             {getTransactionsData?.map((t, i) => {
