@@ -14,20 +14,23 @@ import TransactionCard, { TransactionCardProps } from '@/ui/widgets/TransactionC
 
 import CopyAction from '@/assets/icons/CopyAction';
 
-const handleTransactionResponse = (response: any[], user_wallet: string) => {
+const handleTransactionResponse = (response: any[]) => {
   let transactions: TransactionCardProps[] = [];
   transactions = response.map(res => {
-    const isReceived = res.in_msg.destination === user_wallet;
+    const isSent =
+      res.out_msgs.length > 0 && res.out_msgs[0].source === res.address.account_address;
     return {
       content: {
         subtitle: format(new Date(res.utime * 1000), 'yyyy/MM/dd hh:mm:ss a'),
       },
       detail: {
-        title: formatBigIntToDecimal(BigInt(res.in_msg.value), 9),
-        subtitle: isReceived ? 'Received' : 'Sent',
+        title: isSent
+          ? formatBigIntToDecimal(BigInt(res.out_msgs[0].value), 9)
+          : formatBigIntToDecimal(BigInt(res.in_msg.value), 9),
+        subtitle: isSent ? 'Sent' : 'Received',
       },
       hash: res.in_msg.body_hash,
-      isReceived: isReceived,
+      isReceived: !isSent,
     };
   });
 
@@ -40,12 +43,12 @@ function TransactionHistory() {
   const [cookies] = useCookies(COOKIES_KEYS);
   const [isFullView, setIsFullView] = useState<boolean>(false);
 
-  const { data: getTransactionsData, isSuccess } = useQuery({
+  const { data: getTransactionsData } = useQuery({
     queryKey: ['wallet.ton.getTransactions', cookies.privateKey],
     retry: true,
     queryFn: async () => {
       const data = await getTransactionHistory({ privateSecretKey: cookies.privateKey });
-      const transactions = handleTransactionResponse(await data.result, await data.user_wallet);
+      const transactions = handleTransactionResponse(await data.result);
       return transactions;
     },
   });
