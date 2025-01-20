@@ -6,7 +6,6 @@ import Typography from '@/ui/components/Typography';
 import { InformationViewField } from '@/ui/widgets/InformationViewField';
 import { useFormContext } from 'react-hook-form';
 import { SendTokenFormValues } from '@/ui/pages/send/sendTokenId';
-import Decimal from 'decimal.js';
 import { useMutation } from '@tanstack/react-query';
 import { sendTON, SendTonOptions } from '@/lib/wallet';
 import { useCookies } from 'react-cookie';
@@ -24,12 +23,12 @@ function SendTokenIdConfirm() {
     },
     onSuccess: data => {
       console.log({ data });
-      // navigate({
-      //   to: '/send/$tokenId/result',
-      //   params: {
-      //     tokenId,
-      //   },
-      // });
+      navigate({
+        to: '/home',
+        params: {
+          tokenId,
+        },
+      });
     },
     onError(error, variables, context) {
       console.error({ variables, context, error });
@@ -40,7 +39,7 @@ function SendTokenIdConfirm() {
 
   const tokenId = params.tokenId;
   const grossAmount = form.getValues('amount');
-  const fee = new Decimal(0.01);
+  const fee = form.getValues('fee');
   const netAmount = grossAmount.minus(fee);
   const recipientWalletAddress = form.getValues('walletAddress');
 
@@ -71,7 +70,7 @@ function SendTokenIdConfirm() {
             <InformationViewField
               className="py-3"
               heading="Send Amount"
-              description={grossAmount.toFixed(2) + ' ' + tokenId}
+              description={grossAmount.toFixed(9) + ' ' + tokenId}
             />
           </Slots.Slot.SlotContent>
         </Slots.Slot>
@@ -80,7 +79,7 @@ function SendTokenIdConfirm() {
             <InformationViewField
               className="py-3"
               heading="Fee"
-              description={fee.toFixed(2) + ' ' + tokenId}
+              description={fee.toFixed(9) + ' ' + tokenId}
             />
           </Slots.Slot.SlotContent>
         </Slots.Slot>
@@ -89,7 +88,7 @@ function SendTokenIdConfirm() {
             <InformationViewField
               className="py-3"
               heading="Total Amount"
-              description={netAmount.toFixed(2) + ' ' + tokenId}
+              description={netAmount.toFixed(9) + ' ' + tokenId}
             />
           </Slots.Slot.SlotContent>
         </Slots.Slot>

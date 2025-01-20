@@ -69,20 +69,6 @@ export const sendTON = async ({
     ],
   });
 
-  await new Promise(resolve => setTimeout(resolve, 1500));
-  const estimatedFee = await client.estimateExternalMessageFee(wallet.address, {
-    body: transfer,
-    initCode: null,
-    initData: null,
-    ignoreSignature: true,
-  });
-
-  const totalFees =
-    estimatedFee.source_fees.fwd_fee +
-    estimatedFee.source_fees.storage_fee +
-    estimatedFee.source_fees.in_fwd_fee +
-    estimatedFee.source_fees.gas_fee;
-
   await sleep(1500);
   await walletContract.send(transfer);
 
@@ -101,16 +87,64 @@ export const sendTON = async ({
 
   const txHash = tx.hash().toString('base64');
 
-  console.log({ txHash });
-
   return {
     txHash,
     seqno,
     amount,
     toAddress,
     body,
-    fees: formatBigIntToDecimal(BigInt(totalFees), 9),
   };
+};
+
+export const estimateFee = async ({ privateSecretKey, toAddress, amount }: SendTonOptions) => {
+  const TonWeb = (await import('tonweb')).default;
+  if (!TonWeb.Address.isValid(toAddress)) throw new Error('Invalid wallet address');
+
+  const ton = await import('@ton/ton');
+  const wallet = await getWalletFromPrivateKey(privateSecretKey);
+
+  // Create Client
+  const client = new ton.TonClient({
+    endpoint: tonEndpoint,
+  });
+
+  const walletContract = client.open(wallet);
+
+  // TODO: check wallet balance before continuing
+
+  const privateKey = Buffer.from(privateSecretKey, 'hex');
+  const keyPair = keyPairFromSecretKey(privateKey);
+
+  // Create a transfer
+  const seqno: number = await walletContract.getSeqno();
+  const transfer = await walletContract.createTransfer({
+    seqno,
+    secretKey: keyPair.secretKey,
+    sendMode: SendMode.IGNORE_ERRORS | SendMode.PAY_GAS_SEPARATELY,
+    messages: [
+      ton.internal({
+        value: amount,
+        to: toAddress,
+        bounce: false,
+      }),
+    ],
+  });
+
+  await new Promise(resolve => setTimeout(resolve, 1500));
+  const estimatedFee = await client.estimateExternalMessageFee(wallet.address, {
+    body: transfer,
+    initCode: null,
+    initData: null,
+    ignoreSignature: true,
+  });
+
+  const totalFees =
+    estimatedFee.source_fees.fwd_fee +
+    estimatedFee.source_fees.storage_fee +
+    estimatedFee.source_fees.in_fwd_fee +
+    estimatedFee.source_fees.gas_fee;
+
+  return formatBigIntToDecimal(BigInt(totalFees), 9);
 };
 
 export const getBalance = async ({ privateSecretKey }: { privateSecretKey: string }) => {

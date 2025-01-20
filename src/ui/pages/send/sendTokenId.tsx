@@ -19,7 +19,7 @@ import { InformationViewField } from '@/ui/widgets/InformationViewField';
 import { useQuery } from '@tanstack/react-query';
 import { useCookies } from 'react-cookie';
 import { COOKIES_KEYS } from '@/lib/cookies';
-import { getBalance } from '@/lib/wallet';
+import { estimateFee, getBalance } from '@/lib/wallet';
 
 const sendTokenSchema = yup.object({
   walletAddress: textSchema.required('Required input').default(''),
@@ -34,6 +34,7 @@ const sendTokenSchema = yup.object({
       return true;
     }),
   memo: textSchema.default(''),
+  fee: decimalSchema.default(() => new Decimal(0)),
 });
 
 export type SendTokenFormValues = yup.InferType<typeof sendTokenSchema>;
@@ -59,7 +60,15 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
   };
 
   // trigger form.handleSubmit() to do form validation
-  const handleSubmit = form.handleSubmit(() => {
+  const handleSubmit = form.handleSubmit(async data => {
+    const fee = await estimateFee({
+      privateSecretKey: cookies.privateKey,
+      toAddress: data.walletAddress,
+      amount: data.amount.toString(),
+    });
+
+    form.setValue('fee', new Decimal(fee));
+
     // this will open the confirmation page
     navigate({
       to: '/send/$tokenId/confirm',
@@ -158,7 +167,7 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
           </Slots.Slot>
         </Slots>
 
-        <Button size={'icon'} onClick={handleSubmit}>
+        <Button size={'icon'} onClick={handleSubmit} disabled={form.formState.isSubmitting}>
           Continue
         </Button>
       </div>
