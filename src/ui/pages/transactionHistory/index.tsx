@@ -71,7 +71,7 @@ function TransactionHistory() {
     <div className={`bg-tg-background absolute right-0 left-0 w-full rounded-xl`}>
       <div className="py-2.5 px-4 sticky top-0 flex justify-between bg-tg-background rounded-t-xl">
         <Typography tag="p" variant={'subtitle'} className="uppercase">
-          Transaction History Test
+          Transaction History
         </Typography>
         {!isFullView && (
           <Typography tag="span" className="text-blue" onClick={handleNextClick}>
