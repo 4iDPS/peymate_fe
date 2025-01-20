@@ -1,60 +1,54 @@
 import { useEffect, useState } from 'react';
+import { useCookies } from 'react-cookie';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 
-import Typography from '@/ui/components/Typography';
-import TransactionCard, { CardDetails as TransactionCardProps } from '@/ui/widgets/TransactionCard';
-import CopyAction from '@/assets/icons/CopyAction';
-import { Slots } from '@/ui/components/Slots';
-import { useQuery } from '@tanstack/react-query';
-import { getTransactionHistory } from '@/lib/wallet';
-import { useCookies } from 'react-cookie';
+import { format } from 'date-fns';
+
 import { COOKIES_KEYS } from '@/lib/cookies';
+import { formatBigIntToDecimal, getTransactionHistory } from '@/lib/wallet';
 
-// const handleTransactionResponse = (response: any[]) => {
-//   const transactions: TransactionListProps = response.map(res => {
-//     return {
-//       image: {
-//         url: res.avatar,
-//       },
-//       content: {
-//         title: res.name,
-//         subtitle: format(new Date(res.date), 'yyyy/MM/dd hh:mm:ss a'),
-//       },
-//       detail: {
-//         title: res.amount + ' ' + res.token,
-//         subtitle: res.isReceived ? 'Received' : 'Sent',
-//       },
-//       address: res.address,
-//     };
-//   });
+import { Slots } from '@/ui/components/Slots';
+import Typography from '@/ui/components/Typography';
+import TransactionCard, { TransactionCardProps } from '@/ui/widgets/TransactionCard';
 
-//   return transactions;
-// };
+import CopyAction from '@/assets/icons/CopyAction';
+
+const handleTransactionResponse = (response: any[], user_wallet: string) => {
+  let transactions: TransactionCardProps[] = [];
+  transactions = response.map(res => {
+    const isReceived = res.in_msg.destination === user_wallet;
+    return {
+      content: {
+        subtitle: format(new Date(res.utime * 1000), 'yyyy/MM/dd hh:mm:ss a'),
+      },
+      detail: {
+        title: formatBigIntToDecimal(BigInt(res.in_msg.value), 9),
+        subtitle: isReceived ? 'Received' : 'Sent',
+      },
+      hash: res.in_msg.body_hash,
+      isReceived: isReceived,
+    };
+  });
+
+  return transactions;
+};
 
 function TransactionHistory() {
-  // const api = mockApi();
   const navigate = useNavigate();
   const router = useRouterState();
   const [cookies] = useCookies(COOKIES_KEYS);
   const [isFullView, setIsFullView] = useState<boolean>(false);
-  const [transactions, setTransactions] = useState<TransactionCardProps[]>([]);
 
-  const { data: getTransactionsData } = useQuery({
+  const { data: getTransactionsData, isSuccess } = useQuery({
     queryKey: ['wallet.ton.getTransactions', cookies.privateKey],
-    queryFn: () => getTransactionHistory({ privateSecretKey: cookies.privateKey }),
+    retry: true,
+    queryFn: async () => {
+      const data = await getTransactionHistory({ privateSecretKey: cookies.privateKey });
+      const transactions = handleTransactionResponse(await data.result, await data.user_wallet);
+      return transactions;
+    },
   });
-
-  // const getTransactions = async () => {
-  //   try {
-  //     const transactionResponse = await api.getTransactions();
-  //     const transactions: TransactionListProps = handleTransactionResponse(
-  //       transactionResponse?.data,
-  //     );
-  //     setTransactions(transactions);
-  //   } catch (error) {
-  //     console.log('error', error);
-  //   }
-  // };
 
   const copyAddress = (value: string) => {
     navigator.clipboard.writeText(value);
@@ -65,10 +59,6 @@ function TransactionHistory() {
   const handleNextClick = () => {
     navigate({ to: '/transactionHistory' });
   };
-
-  useEffect(() => {
-    console.log({ getTransactionsData });
-  }, [getTransactionsData]);
 
   useEffect(() => {
     setIsFullView(router.location.pathname === '/transactionHistory' ? true : false);
@@ -86,26 +76,33 @@ function TransactionHistory() {
           </Typography>
         )}
       </div>
-      <Slots className="overflow-scroll">
-        {transactions.map((t, i) => {
-          return (
-            <TransactionCard key={i} image={t.image} content={t.content} detail={t.detail}>
-              {isFullView && (
-                <Typography
-                  tag="span"
-                  variant={'subtitle'}
-                  id={`address-${i}`}
-                  onClick={() => copyAddress(t.address || '')}
-                  className="flex items-center text-tg-subtitle text-base cursor-pointer"
-                >
-                  {t?.address}
-                  <CopyAction />
-                </Typography>
-              )}
-            </TransactionCard>
-          );
-        })}
-      </Slots>
+      {Boolean(getTransactionsData?.length) && (
+        <Slots className="overflow-scroll">
+          {getTransactionsData?.map((t, i) => {
+            return (
+              <TransactionCard
+                key={i}
+                content={t.content}
+                detail={t.detail}
+                isReceived={t.isReceived}
+              >
+                {isFullView && (
+                  <Typography
+                    tag="span"
+                    variant={'subtitle'}
+                    id={`address-${i}`}
+                    onClick={() => copyAddress(t.hash || '')}
+                    className="w-3/6 flex items-center justify-between text-tg-subtitle text-base cursor-pointer"
+                  >
+                    <span className="w-11/12 text-ellipsis overflow-hidden">{t?.hash}</span>
+                    <CopyAction />
+                  </Typography>
+                )}
+              </TransactionCard>
+            );
+          })}
+        </Slots>
+      )}
     </div>
   );
 }
