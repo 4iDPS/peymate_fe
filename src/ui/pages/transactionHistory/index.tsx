@@ -76,34 +76,32 @@ function TransactionHistory() {
           </Typography>
         )}
       </div>
-      {isSuccess && (
-        <>
-          <Slots className="overflow-scroll">
-            {getTransactionsData?.map((t, i) => {
-              return (
-                <TransactionCard
-                  key={i}
-                  content={t.content}
-                  detail={t.detail}
-                  isReceived={t.isReceived}
-                >
-                  {isFullView && (
-                    <Typography
-                      tag="span"
-                      variant={'subtitle'}
-                      id={`address-${i}`}
-                      onClick={() => copyAddress(t.hash || '')}
-                      className="w-3/6 flex items-center justify-between text-tg-subtitle text-base cursor-pointer"
-                    >
-                      <span className="w-11/12 text-ellipsis overflow-hidden">{t?.hash}</span>
-                      <CopyAction />
-                    </Typography>
-                  )}
-                </TransactionCard>
-              );
-            })}
-          </Slots>
-        </>
+      {Boolean(getTransactionsData?.length) && (
+        <Slots className="overflow-scroll">
+          {getTransactionsData?.map((t, i) => {
+            return (
+              <TransactionCard
+                key={i}
+                content={t.content}
+                detail={t.detail}
+                isReceived={t.isReceived}
+              >
+                {isFullView && (
+                  <Typography
+                    tag="span"
+                    variant={'subtitle'}
+                    id={`address-${i}`}
+                    onClick={() => copyAddress(t.hash || '')}
+                    className="w-3/6 flex items-center justify-between text-tg-subtitle text-base cursor-pointer"
+                  >
+                    <span className="w-11/12 text-ellipsis overflow-hidden">{t?.hash}</span>
+                    <CopyAction />
+                  </Typography>
+                )}
+              </TransactionCard>
+            );
+          })}
+        </Slots>
       )}
     </div>
   );
