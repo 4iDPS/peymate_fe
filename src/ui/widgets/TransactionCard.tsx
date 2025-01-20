@@ -14,10 +14,11 @@ export interface TransactionCardProps {
 
 export default function TransactionCard(props: TransactionCardProps) {
   return (
+    <Slots.Slot>
       <Slots.Slot.SlotContent className="flex justify-between card-main-content w-full">
         <div className="w-full">
           <div className="flex w-full justify-between">
-            <div className="content">              
+            <div className="content">
               <Typography tag="p" variant={'subtitle'} className="text-left">
                 {props.content.subtitle}
               </Typography>
