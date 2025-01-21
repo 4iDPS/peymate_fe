@@ -32,22 +32,20 @@ Refer to the [DFX installation guide](https://internetcomputer.org/docs/current/
 
     dfx start --clean --background
 
-# Deployment
+## Deployment
 
-Run the following instruction and deploy resprecly.
-| Deploy to | Command |
-|-|-|
-| Local | `make deploy network=local` |
+Run the following instruction and deploy resprecly ( defined in [Makefile](./Makefile)).
+
+| Deploy to  | Command                          |
+| ---------- | -------------------------------- |
+| Local      | `make deploy network=local`      |
 | Playground | `make deploy network=playground` |
-| Mainet | `make deploy network=ic` |
+| Mainet     | `make deploy network=ic`         |
 
-Detailed instructions are in the [Makefile](./Makefile).
+## Useful Reference:
 
-## Project Structure
-
-| Directory | Description                 |
-| --------- | --------------------------- |
-| `src`     | Source code for the project |
-| `public`  | Public assets               |
-| `tests`   | Test files                  |
-| `build`   | Production build output     |
+| Link                                                                                                    | Description                     |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| [Frontend Setup](https://peymate.atlassian.net/wiki/x/JAIM)                                             | How to start and deploy locally |
+| [ENV Setup](https://peymate.atlassian.net/wiki/spaces/KB/pages/2162705/ENV+setup#Frontend---peymate_fe) | .env reference                  |
+| [Miniapp Debug](https://docs.ton.org/v3/guidelines/dapps/tma/guidelines/testing-apps)                   | Testing Mini Apps               |
