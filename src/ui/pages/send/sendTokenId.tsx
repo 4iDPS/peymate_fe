@@ -65,7 +65,7 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
     const TonWeb = await import('tonweb');
     const sanitizedAddress = sanitizeWalletAddress(address);
     if (!TonWeb.default.Address.isValid(sanitizedAddress)) {
-      alert('Invalid address ' + sanitizedAddress);
+      alert('Invalid address');
       return;
     }
     form.setValue('walletAddress', sanitizedAddress);
