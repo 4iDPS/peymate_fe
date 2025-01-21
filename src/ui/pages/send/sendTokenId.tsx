@@ -56,8 +56,8 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
   });
 
   const sanitizeWalletAddress = (input: string) => {
-    // Regular expression to match everything up to and including the last special character
-    const regex = /.*[^a-zA-Z0-9]/;
+    // Regular expression to match everything up to and including the last special character except '-' and '_'
+    const regex = /.*[^a-zA-Z0-9-_]/;
     return input.replace(regex, '');
   };
 
