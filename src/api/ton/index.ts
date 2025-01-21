@@ -1,4 +1,3 @@
-import { ResponseResult } from './../index';
 import {
   GetAddressBalanceInput,
   GetAddressBalanceResponse,
@@ -6,6 +5,16 @@ import {
   GetTransactionsResponse,
 } from './type';
 import axios from 'axios';
+
+export type ResponseResult<T> =
+  | {
+      data: T;
+    }
+  | {
+      err: string;
+    };
+
+export {};
 
 export const tonApi = () => {
   // TODO: implement axios client
