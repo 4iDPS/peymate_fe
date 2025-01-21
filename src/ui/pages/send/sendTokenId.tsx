@@ -138,6 +138,7 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
 
                           field.onChange(value);
                         }}
+                        decimalsLimit={9}
                         className="text-left"
                       />
                     </FormControl>
