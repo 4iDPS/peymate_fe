@@ -74,7 +74,7 @@ export const sendTON = async ({
   let currentSeqno = seqno;
   while (currentSeqno == seqno) {
     console.log('waiting for transaction to confirm...');
-    await sleep(1500);
+    await sleep(5000);
     currentSeqno = await walletContract.getSeqno();
   }
   console.log('transaction confirmed!');

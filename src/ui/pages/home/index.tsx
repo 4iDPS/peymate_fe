@@ -14,6 +14,7 @@ import TransactionHistory from '@/ui/pages/transactionHistory';
 
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
+import axios from 'axios';
 
 function Home() {
   const navigate = useNavigate();
@@ -22,6 +23,16 @@ function Home() {
   const { data: getBalanceData } = useQuery({
     queryKey: ['wallet.ton.ballance', cookies.privateKey],
     queryFn: () => getBalance({ privateSecretKey: cookies.privateKey }),
+  });
+
+  const { data: userData } = useQuery({
+    queryKey: ['user', cookies.privateKey],
+    queryFn: () =>
+      axios.get(process.env.BE_CANISTER + '/user', {
+        headers: {
+          Authorization: 'Bearer ' + cookies.privateKey,
+        },
+      }),
   });
 
   const handleTransactionClick = (path: string) => {
