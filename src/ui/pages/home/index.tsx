@@ -30,7 +30,7 @@ function Home() {
 
   return (
     <main className="w-full">
-      <div className="text-center">
+      <div className="text-center pb-3.5">
         <div className="p-2.5 flex justify-end" onClick={() => navigate({ to: '/profile/view' })}>
           <div className="w-8 h-8">
             <img
