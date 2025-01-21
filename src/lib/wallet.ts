@@ -43,6 +43,7 @@ export const sendTON = async ({
   // Create Client
   const client = new ton.TonClient({
     endpoint: tonEndpoint,
+    apiKey: process.env.TON_API_KEY,
   });
 
   const walletContract = client.open(wallet);
@@ -68,7 +69,6 @@ export const sendTON = async ({
     ],
   });
 
-  await sleep(1500);
   await walletContract.send(transfer);
 
   let currentSeqno = seqno;
@@ -79,7 +79,6 @@ export const sendTON = async ({
   }
   console.log('transaction confirmed!');
 
-  await sleep(1500);
   const [tx] = await client.getTransactions(wallet.address, {
     limit: 1,
   });
@@ -105,6 +104,7 @@ export const estimateFee = async ({ privateSecretKey, toAddress, amount }: SendT
   // Create Client
   const client = new ton.TonClient({
     endpoint: tonEndpoint,
+    apiKey: process.env.TON_API_KEY,
   });
 
   const walletContract = client.open(wallet);
@@ -129,7 +129,6 @@ export const estimateFee = async ({ privateSecretKey, toAddress, amount }: SendT
     ],
   });
 
-  await new Promise(resolve => setTimeout(resolve, 1500));
   const estimatedFee = await client.estimateExternalMessageFee(wallet.address, {
     body: transfer,
     initCode: null,
@@ -154,6 +153,7 @@ export const getBalance = async ({ privateSecretKey }: { privateSecretKey: strin
   // Create Client
   const client = new ton.TonClient({
     endpoint: tonEndpoint,
+    apiKey: process.env.TON_API_KEY,
   });
   const contract = client.open(wallet);
   const balance: bigint = await contract.getBalance();
