@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@/ui/components/Button';
 import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
@@ -14,23 +14,34 @@ import { useCookies } from 'react-cookie';
 import { useQuery } from '@tanstack/react-query';
 import { COOKIES_KEYS } from '@/lib/cookies';
 import Decimal from 'decimal.js';
+import { useGlobalStore } from '@/store';
 
 function Home() {
   const navigate = useNavigate();
+  const setUser = useGlobalStore(state => state.userActions.setUser);
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
   const [cookies] = useCookies(COOKIES_KEYS);
-  const jwt = jwtDecode<Token>(cookies.token);
-  console.log('jwt: ', jwt);
+  const jwt = useMemo(() => jwtDecode<Token>(cookies.token.data), [cookies.token.data]);
 
   const { data: getBalanceData } = useQuery({
     queryKey: ['wallet.ton.ballance', cookies.privateKey],
     queryFn: () => getBalance({ privateSecretKey: cookies.privateKey }),
   });
 
-  const { data: userData } = useQuery({
-    queryKey: ['user'],
-    queryFn: () =>
-      api.user.collection.getUser({ telegramId: jwt.telegramId, principal: jwt.principal }),
+  useQuery({
+    queryKey: ['user', jwt.telegramId, jwt.principal],
+    queryFn: async () => {
+      const response = await api.user.collection.getUser({
+        telegramId: jwt.telegramId,
+        principal: jwt.principal,
+      });
+
+      if ('error' in response) {
+        alert(response.error?.message);
+      } else {
+        setUser(response.content);
+      }
+    },
   });
 
   const handleTransactionClick = (path: string) => {
