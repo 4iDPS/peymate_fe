@@ -6,10 +6,12 @@ import { InformationViewField } from '@/ui/widgets/InformationViewField';
 import Typography from '@/ui/components/Typography';
 import { useCookies } from 'react-cookie';
 import { COOKIES_KEYS } from '@/lib/cookies';
+import { useGlobalStore } from '@/store';
 
 export default function UserProfileView() {
   const [, , removeCookie] = useCookies(COOKIES_KEYS);
   const navigate = useNavigate();
+  const user = useGlobalStore(state => state.user);
 
   const logout = () => {
     COOKIES_KEYS.forEach(key => {
@@ -29,20 +31,17 @@ export default function UserProfileView() {
       <Slots>
         <Slots.Slot>
           <Slots.Slot.SlotContent>
-            <InformationViewField
-              heading="Internet Identity"
-              description="asdfasdf234asdf2adfasdfs"
-            />
+            <InformationViewField heading="Internet Identity" description={user?.principal} />
           </Slots.Slot.SlotContent>
         </Slots.Slot>
         <Slots.Slot>
           <Slots.Slot.SlotContent>
-            <InformationViewField heading="User name" description="Bruce Wayne" />
+            <InformationViewField heading="User name" description={user?.name} />
           </Slots.Slot.SlotContent>
         </Slots.Slot>
         <Slots.Slot>
           <Slots.Slot.SlotContent>
-            <InformationViewField heading="User email" description="bruce@peymate.com" />
+            <InformationViewField heading="User email" description={user?.email} />
           </Slots.Slot.SlotContent>
         </Slots.Slot>
         <Slots.Slot>
