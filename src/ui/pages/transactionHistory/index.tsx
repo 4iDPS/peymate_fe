@@ -29,7 +29,7 @@ const handleTransactionResponse = (response: any[]) => {
           : formatBigIntToDecimal(BigInt(res.in_msg.value), 9),
         subtitle: isSent ? 'Sent' : 'Received',
       },
-      hash: res.in_msg.body_hash,
+      hash: res.transaction_id.hash,
       isReceived: !isSent,
     };
   });
