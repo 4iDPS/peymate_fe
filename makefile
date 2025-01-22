@@ -12,3 +12,4 @@ deploy:
 	npm run build
 	dfx build
 	dfx deploy --network=$(network)
+	git reset --hard HEAD
