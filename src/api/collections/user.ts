@@ -32,7 +32,11 @@ export function userAPI({ axios }: userAPIProps) {
       payload: { email: string; name: string };
     }): Promise<ApiResponse<User>> {
       try {
-        const response = await axios.patch(`/user/${telegramId}/${principal}`, payload);
+        const response = await axios.patch('/user', {
+          ...payload,
+          telegramId,
+          principal,
+        });
         return new SuccessfulApiResponse(response.data, (data: UserProps) => new User(data));
       } catch (error) {
         return new FailedApiResponse(error);
