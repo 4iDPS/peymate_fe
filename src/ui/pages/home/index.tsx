@@ -21,7 +21,7 @@ function Home() {
   const setUser = useGlobalStore(state => state.userActions.setUser);
   const [tokenList, setTokenList] = useState<CardDetails[]>([]);
   const [cookies] = useCookies(COOKIES_KEYS);
-  const jwt = useMemo(() => jwtDecode<Token>(cookies.token.data), [cookies.token.data]);
+  const jwt = useMemo(() => jwtDecode<Token>(cookies.token), [cookies.token]);
 
   const { data: getBalanceData } = useQuery({
     queryKey: ['wallet.ton.ballance', cookies.privateKey],

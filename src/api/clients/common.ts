@@ -9,7 +9,7 @@ CommonClient.interceptors.request.use(config => {
   const token = getTokenFromCookies();
 
   if (token) {
-    config.headers.Authorization = `Bearer ${token.data}`;
+    config.headers.Authorization = `Bearer ${token}`;
   }
 
   return config;
