@@ -55,8 +55,20 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
     resolver: yupResolver(sendTokenSchema),
   });
 
-  const onQrCapture = (address: string) => {
-    form.setValue('walletAddress', address);
+  const sanitizeWalletAddress = (input: string) => {
+    // Regular expression to match everything up to and including the last special character except '-' and '_'
+    const regex = /.*[^a-zA-Z0-9-_]/;
+    return input.replace(regex, '');
+  };
+
+  const onQrCapture = async (address: string) => {
+    const TonWeb = await import('tonweb');
+    const sanitizedAddress = sanitizeWalletAddress(address);
+    if (!TonWeb.default.Address.isValid(sanitizedAddress)) {
+      alert('Invalid address');
+      return;
+    }
+    form.setValue('walletAddress', sanitizedAddress);
   };
 
   // trigger form.handleSubmit() to do form validation
@@ -138,6 +150,7 @@ export default function SendTokenId({ renderProps }: { renderProps: JSX.Element 
 
                           field.onChange(value);
                         }}
+                        decimalsLimit={9}
                         className="text-left"
                       />
                     </FormControl>

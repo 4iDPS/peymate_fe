@@ -1,11 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@/ui/components/Button';
-import TokenCard, { CardDetails } from '@/ui/widgets/TokenCard';
+import Typography from '@/ui/components/Typography';
 import TransactionHistory from '@/ui/pages/transactionHistory';
 import { ArrowUp } from '@/assets/icons/ArrowUp';
 import { ArrowDown } from '@/assets/icons/ArrowDown';
-import Typography from '@/ui/components/Typography';
 import { getBalance } from '@/lib/wallet';
 import { api } from '@/api';
 import { jwtDecode } from 'jwt-decode';
@@ -19,7 +18,7 @@ import { useGlobalStore } from '@/store';
 function Home() {
   const navigate = useNavigate();
   const setUser = useGlobalStore(state => state.userActions.setUser);
-  const [tokenList, setTokenList] = useState<CardDetails[]>([]);
+  // const [tokenList, setTokenList] = useState<CardDetails[]>([]);
   const [cookies] = useCookies(COOKIES_KEYS);
   const jwt = useMemo(() => jwtDecode<Token>(cookies.token), [cookies.token]);
 
@@ -50,7 +49,7 @@ function Home() {
 
   return (
     <main className="w-full">
-      <div className="text-center">
+      <div className="text-center pb-3.5">
         <div className="p-2.5 flex justify-end" onClick={() => navigate({ to: '/profile/view' })}>
           <div className="w-8 h-8">
             <img
@@ -90,13 +89,6 @@ function Home() {
             <Typography tag="span">Receive</Typography>
           </Button>
         </div>
-      </div>
-      <div className="py-3.5 flex flex-col gap-2.5">
-        {tokenList.map((t, i) => {
-          return (
-            <TokenCard key={i} image={t.image} content={t.content} detail={t.detail}></TokenCard>
-          );
-        })}
       </div>
       <TransactionHistory />
     </main>
