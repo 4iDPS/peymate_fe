@@ -43,6 +43,7 @@ export default defineConfig(() => {
       environment('all', { prefix: 'TON_' }),
       environment('all', { prefix: 'TG_' }),
       environment('all', { prefix: 'BE_' }),
+      environment('all', { prefix: 'PASTEBIN_' }),
     ],
   };
 });

@@ -1,0 +1,25 @@
+type User = 
+ record {
+   createdAt: nat64;
+   email: opt text;
+   isActive: opt bool;
+   name: opt text;
+   "principal": text;
+   privateKey: opt text;
+   telegramId: text;
+   updatedAt: nat64;
+ };
+service : {
+  checkLogin: (text, text) -> (bool);
+  createUser: (text, text, opt text, opt text, opt text) -> (bool);
+  deleteUser: (text, text) -> (bool);
+  encrypted_symmetric_key: (text, blob) -> (text);
+  getUser: (text, text) -> (opt User) query;
+  isUserExist: (text) -> (bool);
+  listUsers: () -> (vec record {
+                          text;
+                          User;
+                        }) query;
+  symmetric_key_public_key: () -> (text);
+  updateUser: (text, opt text, opt text, opt bool, opt text) -> (bool);
+}

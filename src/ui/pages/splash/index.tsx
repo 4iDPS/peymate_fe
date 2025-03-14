@@ -3,36 +3,10 @@ import { useNavigate } from '@tanstack/react-router';
 import { useLaunchParams } from '@telegram-apps/sdk-react';
 import { useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-import axios from 'axios';
-import { CookieKeys, COOKIES_KEYS } from '@/lib/cookies';
-
-const getAccountWithoutJWT = async ({
-  activationCode,
-  telegramId,
-  principal,
-}: {
-  activationCode?: string | null;
-  telegramId: string;
-  principal: string;
-}) => {
-  const response = await axios.post(process.env.BE_CANISTER + '/auth/getAccount', {
-    telegramId,
-    activationCode,
-    principal,
-  });
-
-  console.log({
-    telegramId,
-    activationCode,
-    principal,
-  });
-
-  const data = response.data;
-
-  console.log({ data });
-
-  return data;
-};
+import { COOKIES_KEYS } from '@/lib/cookies';
+import { getPastebinContent } from '@/utils/pastebin';
+import { Identity } from '@dfinity/agent';
+import createActor from '@/agent';
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -46,33 +20,24 @@ export default function Splash() {
 
     // CONDITION: if the app is launched from a directLink with a startParam='<activiationCode>_<principal>'
     if (startParam) {
-      const [activationCode, principal] = startParam.split('_');
-      const telegramId = lp.initData?.user?.id;
+      const encodedPasteBinUrl = startParam;
+      const pasteBinURL = decodeURIComponent(encodedPasteBinUrl);
 
-      if (!telegramId) return;
+      getPastebinContent(pasteBinURL).then(async content => {
+        const identity: Identity = JSON.parse(content);
+        console.log({ identity });
 
-      console.log('activationCode', activationCode);
+        const actor = createActor({ identity });
 
-      // call get-account-without-jwt
-      getAccountWithoutJWT({
-        activationCode: activationCode === 'null' ? null : activationCode,
-        principal,
-        telegramId: telegramId.toString(),
-      }).then(res => {
-        const ok = res.ok;
-        if (!ok) {
-          alert(res.message);
+        const isUserExist = await actor.isUserExist(identity);
 
+        console.log({ isUserExist });
+
+        if (isUserExist) {
+          navigate({ to: '/home' });
+        } else {
           navigate({ to: '/initial' });
-
-          return;
         }
-
-        setCookies(CookieKeys.token, res.data.accessToken);
-        setCookies(CookieKeys.privateKey, res.data.privateKey);
-        setCookies(CookieKeys.isAuthenticated, true);
-
-        navigate({ to: '/home' });
       });
     } else {
       // CONDITION: if the app is normally launched
