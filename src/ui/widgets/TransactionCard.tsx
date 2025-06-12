@@ -22,12 +22,15 @@ export default function TransactionCard(props: TransactionCardProps) {
               <Typography tag="p" variant={'subtitle'} className="text-left">
                 {props.content.subtitle}
               </Typography>
+              <Typography tag="p" variant={'subtitle'} className="text-left">
+                {props.detail.subtitle}
+              </Typography>
             </div>
             <div className="text-end detail">
               <Typography
                 tag="p"
                 variant={'title'}
-                className={cn('text-right', props.isReceived && 'text-green')}
+                className={cn('text-right', props.isReceived ? 'text-green' : 'text-red-500')}
               >
                 {(props.isReceived ? '+' : '-') +
                   new Decimal(props.detail.title).toFixed(2) +
@@ -36,9 +39,9 @@ export default function TransactionCard(props: TransactionCardProps) {
               <Typography
                 tag="p"
                 variant={'subtitle'}
-                className={cn('text-right', props.isReceived && 'text-green')}
+                className={cn('text-right', props.isReceived ? 'text-green' : 'text-red-500')}
               >
-                {props.detail.subtitle}
+                {props.isReceived ? 'Received' : 'Sent'}
               </Typography>
             </div>
           </div>
