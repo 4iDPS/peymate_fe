@@ -1,10 +1,8 @@
 import { keyPairFromSecretKey } from '@ton/crypto';
-import axios from 'axios';
 import { Buffer } from 'buffer';
 window.Buffer = Buffer;
 
 const tonEndpoint = process.env.TON_TESTNET ?? '';
-const tonApiEndpoint = process.env.TON_API_TESTNET ?? '';
 
 export const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -166,34 +164,26 @@ export const getBalance = async ({ privateSecretKey }: { privateSecretKey: strin
 export const getTransactionHistory = async ({
   privateSecretKey,
   limit,
-  lt,
-  to_lt,
-  hash,
-  archival,
 }: {
   privateSecretKey: string;
   limit?: number;
-  lt?: string;
-  to_lt?: string;
-  hash?: string;
-  archival?: boolean;
 }) => {
   const wallet = await getWalletFromPrivateKey(privateSecretKey);
 
-  const address = wallet.address.toString();
+  const ton = await import('@ton/ton');
 
-  const res = await axios.get(tonApiEndpoint + '/getTransactions', {
-    params: {
-      address: address,
-      limit,
-      lt,
-      to_lt,
-      hash,
-      archival,
-    },
+  // Create Client
+  const client = new ton.TonClient({
+    endpoint: tonEndpoint,
+    apiKey: process.env.TON_API_KEY,
   });
 
-  return res.data;
+  const res = await client.getTransactions(wallet.address, {
+    limit: limit ?? 100,
+    archival: true,
+  });
+
+  return res;
 };
 
 /** MIGHT BE USE LATER DO NOT DELETE. TEST LATER AFTER CNY */

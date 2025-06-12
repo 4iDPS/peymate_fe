@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { Transaction } from '@ton/ton';
 
 import { format } from 'date-fns';
 
@@ -14,27 +15,71 @@ import TransactionCard, { TransactionCardProps } from '@/ui/widgets/TransactionC
 
 import CopyAction from '@/assets/icons/CopyAction';
 
-const handleTransactionResponse = (response: any[]) => {
-  let transactions: TransactionCardProps[] = [];
-  transactions = response.map(res => {
-    const isSent =
-      res.out_msgs.length > 0 && res.out_msgs[0].source === res.address.account_address;
-    return {
-      content: {
-        subtitle: format(new Date(res.utime * 1000), 'yyyy/MM/dd hh:mm:ss a'),
-      },
-      detail: {
-        title: isSent
-          ? formatBigIntToDecimal(BigInt(res.out_msgs[0].value), 9)
-          : formatBigIntToDecimal(BigInt(res.in_msg.value), 9),
-        subtitle: isSent ? 'Sent' : 'Received',
-      },
-      hash: res.transaction_id.hash,
-      isReceived: !isSent,
-    };
+const handleTransactionResponse = (response: Transaction[]): TransactionCardProps[] => {
+  const transactions = response.map(tx => {
+    const inMsg = tx.inMessage;
+    const outMsgs = tx.outMessages ?? [];
+
+    if (inMsg?.info.type === 'internal') {
+      const timestamp = tx.now * 1000; // Convert to milliseconds
+      const value = inMsg?.info.type === 'internal' ? inMsg.info.value.coins : BigInt(0);
+
+      let comment = '';
+      const originalBody = inMsg?.body.beginParse();
+      const body = originalBody.clone();
+      if (body.remainingBits >= 32 && body.loadUint(32) === 0) {
+        try {
+          comment = body.loadStringTail();
+        } catch (e) {
+          comment = `Received from ${inMsg?.info.src?.toString()}`;
+          console.error(e);
+        }
+      }
+
+      return {
+        content: {
+          subtitle: format(new Date(timestamp), 'yyyy/MM/dd hh:mm:ss a'),
+        },
+        detail: {
+          title: formatBigIntToDecimal(value, 9),
+          subtitle: comment,
+        },
+        hash: tx.hash().toString('hex'),
+        isReceived: true,
+      };
+    } else if (outMsgs.size > 0) {
+      const timestamp = tx.now * 1000; // Convert to milliseconds
+      const value = (outMsgs.get(0)?.info as any).value.coins ?? BigInt(0);
+
+      let comment = '';
+      const originalBody = outMsgs.get(0)?.body.beginParse();
+      const body = originalBody?.clone();
+      if (body && body.remainingBits >= 32 && body.loadUint(32) === 0) {
+        try {
+          comment = body.loadStringTail();
+        } catch (e) {
+          comment = `Sent to ${outMsgs.get(0)?.info.dest?.toString()}`;
+          console.error(e);
+        }
+      }
+
+      return {
+        content: {
+          subtitle: format(new Date(timestamp), 'yyyy/MM/dd hh:mm:ss a'),
+        },
+        detail: {
+          title: formatBigIntToDecimal(value, 9),
+          subtitle: comment,
+        },
+        hash: tx.hash().toString('hex'),
+        isReceived: false,
+      };
+    }
+
+    return null;
   });
 
-  return transactions;
+  return transactions.filter(tx => tx !== null);
 };
 
 function TransactionHistory() {
@@ -48,7 +93,7 @@ function TransactionHistory() {
     retry: true,
     queryFn: async () => {
       const data = await getTransactionHistory({ privateSecretKey: cookies.privateKey });
-      const transactions = handleTransactionResponse(await data.result);
+      const transactions = handleTransactionResponse(data);
       return transactions;
     },
   });
@@ -83,12 +128,7 @@ function TransactionHistory() {
         <Slots className="overflow-scroll">
           {getTransactionsData?.map((t, i) => {
             return (
-              <TransactionCard
-                key={i}
-                content={t.content}
-                detail={t.detail}
-                isReceived={t.isReceived}
-              >
+              <TransactionCard key={i} {...t}>
                 {isFullView && (
                   <Typography
                     tag="span"

@@ -125,6 +125,7 @@ function SendTokenIdConfirm() {
             privateSecretKey: cookies.privateKey,
             amount: grossAmount.toFixed(2),
             toAddress: recipientWalletAddress,
+            body: form.getValues('memo') || '',
           });
         }}
       >
