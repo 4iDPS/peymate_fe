@@ -1,6 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import Splash from '@/ui/pages/splash';
+import MaintainMode from '@/ui/pages/maintainMode';
 
 export const Route = createLazyFileRoute('/')({
-  component: Splash,
+  component: MaintainMode,
 });
